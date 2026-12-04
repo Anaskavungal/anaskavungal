@@ -1,0 +1,2573 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anas.K — Portfolio & Studio CMS</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    ::selection {
+      background-color: #27272a;
+      color: #ffffff;
+    }
+    .scrollbar-hide::-webkit-scrollbar {
+      display: none;
+    }
+    .scrollbar-hide {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Clean A4 Print Styles for CV Modal */
+    @media print {
+      body * {
+        visibility: hidden !important;
+      }
+      #cv-printable-sheet,
+      #cv-printable-sheet * {
+        visibility: visible !important;
+      }
+      #cv-printable-sheet {
+        position: absolute !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 20px !important;
+        box-shadow: none !important;
+        border: none !important;
+        background: #ffffff !important;
+        color: #09090b !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="bg-zinc-950 text-zinc-300 font-sans antialiased overflow-x-hidden">
+
+  <!-- ==================== NAVIGATION ==================== -->
+  <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent py-6">
+    <div class="max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center">
+      <a href="#home" class="text-xl font-light tracking-widest text-white uppercase" onclick="showHome()">
+        ANAS<span class="font-bold">.K</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div id="desktop-nav" class="hidden md:flex items-center space-x-8">
+        <a href="#about" class="text-sm tracking-wide hover:text-white transition-colors" onclick="showHome()">About</a>
+        <a href="#portfolio" class="text-sm tracking-wide hover:text-white transition-colors" onclick="showHome()">Portfolio</a>
+        <a href="#bts" class="text-sm tracking-wide hover:text-white transition-colors" onclick="showHome()">BTS</a>
+        <a href="#experience" class="text-sm tracking-wide hover:text-white transition-colors" onclick="showHome()">Experience</a>
+        <a href="#skills" class="text-sm tracking-wide hover:text-white transition-colors" onclick="showHome()">Skills</a>
+        <a href="#contact" class="text-sm tracking-wide hover:text-white transition-colors" onclick="showHome()">Contact</a>
+        <a href="#contact" class="px-5 py-2 border border-zinc-700 hover:bg-white hover:text-black transition-all text-sm tracking-widest uppercase rounded-sm" onclick="showHome()">
+          Hire Me
+        </a>
+        <button onclick="openAdmin()" title="Admin Panel" aria-label="Admin Panel" class="w-9 h-9 rounded-full border border-zinc-800 bg-zinc-900/60 hover:border-zinc-500 hover:text-white text-zinc-400 flex items-center justify-center transition-all">
+          <i class="fa-solid fa-lock text-xs"></i>
+        </button>
+      </div>
+
+      <!-- Mobile Nav Controls -->
+      <div class="flex md:hidden items-center gap-3">
+        <button onclick="openAdmin()" title="Admin Panel" aria-label="Admin Panel" class="w-10 h-10 rounded-full border border-zinc-800 bg-zinc-900/70 text-zinc-300 hover:text-white flex items-center justify-center">
+          <i class="fa-solid fa-lock text-sm"></i>
+        </button>
+        <button class="text-zinc-300 hover:text-white p-2" onclick="toggleMenu()" aria-label="Toggle Menu">
+          <i id="menu-icon" class="fa-solid fa-bars text-2xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden absolute top-full left-0 w-full bg-zinc-900/95 backdrop-blur-md border-b border-zinc-800 py-5 px-6 flex-col space-y-4 shadow-2xl">
+      <a href="#about" class="text-sm tracking-wide text-zinc-300 hover:text-white transition-colors py-1" onclick="toggleMenu(); showHome();">About</a>
+      <a href="#portfolio" class="text-sm tracking-wide text-zinc-300 hover:text-white transition-colors py-1" onclick="toggleMenu(); showHome();">Portfolio</a>
+      <a href="#bts" class="text-sm tracking-wide text-zinc-300 hover:text-white transition-colors py-1" onclick="toggleMenu(); showHome();">BTS</a>
+      <a href="#experience" class="text-sm tracking-wide text-zinc-300 hover:text-white transition-colors py-1" onclick="toggleMenu(); showHome();">Experience</a>
+      <a href="#skills" class="text-sm tracking-wide text-zinc-300 hover:text-white transition-colors py-1" onclick="toggleMenu(); showHome();">Skills</a>
+      <a href="#contact" class="text-sm tracking-wide text-zinc-300 hover:text-white transition-colors py-1" onclick="toggleMenu(); showHome();">Contact</a>
+      <button onclick="toggleMenu(); openAdmin();" class="text-left text-xs tracking-widest uppercase text-zinc-400 hover:text-white pt-3 border-t border-zinc-800 flex items-center gap-2">
+        <i class="fa-solid fa-lock"></i> Admin Login
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MAIN HOME VIEW ==================== -->
+  <div id="home-view" class="block">
+
+    <!-- HERO SECTION -->
+    <section id="home" class="relative min-h-screen flex items-center pt-24 pb-12 overflow-hidden">
+      <div class="absolute top-1/4 right-0 w-96 h-96 bg-zinc-800/20 rounded-full blur-3xl -z-10"></div>
+      <div class="absolute bottom-1/4 left-10 w-72 h-72 bg-zinc-900/40 rounded-full blur-3xl -z-10"></div>
+
+      <div class="max-w-7xl mx-auto px-6 md:px-12 w-full grid md:grid-cols-2 gap-12 items-center">
+        <div class="space-y-8 z-10">
+          <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 border border-zinc-800 rounded-full bg-zinc-900/60 text-xs tracking-widest uppercase">
+            <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
+            <span>Available for Opportunities &amp; Projects</span>
+          </div>
+
+          <h1 class="text-5xl md:text-7xl font-light text-white leading-tight">
+            Visualizing <br />
+            <span class="font-bold italic text-zinc-500">Brands</span> <br />
+            Through Lenses.
+          </h1>
+
+          <p class="text-base md:text-xl text-zinc-400 max-w-lg leading-relaxed font-light">
+            Photographer, Videographer, Video Editor &amp; Digital Marketing Executive with <strong class="text-zinc-200 font-normal">7 years of experience</strong> crafting commercial visual content, Meta Ads campaigns, and AI-powered creative workflows for jewelry, furniture, and e-commerce brands.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a href="#portfolio" class="px-8 py-4 bg-white text-black font-medium tracking-wide hover:bg-zinc-200 transition-colors flex items-center rounded-sm">
+              Explore Work <i class="fa-solid fa-chevron-right ml-2 text-sm"></i>
+            </a>
+            <button onclick="openCvModal()" class="px-8 py-4 border border-zinc-700 hover:border-zinc-400 text-white transition-colors rounded-sm flex items-center gap-2">
+              <i class="fa-solid fa-file-lines text-sm"></i> View CV
+            </button>
+          </div>
+        </div>
+
+        <div class="relative h-[55vh] md:h-[78vh] w-full rounded-sm overflow-hidden group border border-zinc-900">
+          <img
+            src="https://images.unsplash.com/photo-1601506521937-0121a7fc2a6b?auto=format&fit=crop&q=80"
+            onerror="this.onerror=null; this.src='https://placehold.co/900x1100/18181b/71717a?text=ANAS.K+STUDIO';"
+            alt="Anas K Studio Camera Setup"
+            class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/20 to-transparent"></div>
+          <div class="absolute bottom-6 left-6 right-6 flex items-center justify-between text-xs tracking-widest uppercase text-zinc-400">
+            <span>Commercial Visuals &amp; Digital Marketing</span>
+            <span class="hidden sm:inline text-zinc-500">India &bull; Oman</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section id="about" class="py-24 bg-zinc-900/30 border-t border-zinc-900/60">
+      <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <div class="flex flex-col md:flex-row gap-16">
+          <div class="md:w-1/3">
+            <h2 class="text-sm tracking-widest text-zinc-500 uppercase mb-4">About Me</h2>
+            <h3 class="text-3xl md:text-4xl font-light text-white mb-6 leading-snug">
+              Capturing the essence of brands with precision, strategy &amp; AI workflows.
+            </h3>
+            <div class="space-y-2 text-xs text-zinc-500 tracking-wider uppercase pt-4 border-t border-zinc-800/80">
+              <p><i class="fa-solid fa-passport mr-2 text-zinc-400"></i> Indian &bull; Passport Valid Oct 2032</p>
+              <p><i class="fa-solid fa-language mr-2 text-zinc-400"></i> English, Malayalam, Hindi, Russian</p>
+            </div>
+          </div>
+
+          <div class="md:w-2/3 space-y-6 text-zinc-400 leading-relaxed text-lg font-light">
+            <p>
+              I am <span class="text-white font-normal">Anas K</span> — a Photographer, Videographer, and Editor with <span class="text-white font-normal">7 years of experience</span> in commercial photography, videography, photo and video editing, and brand content creation, backed by hands-on digital marketing execution.
+            </p>
+            <p>
+              I produce high-impact visual content for jewelry, furniture, and e-commerce brands — handling everything from studio lighting and on-location shoots to retouching, graphic design, social media management, and Meta Ads campaigns. By integrating modern AI creative tools like ChatGPT, Claude, Veo 3.1, and ElevenLabs, I deliver international-standard campaigns faster and smarter.
+            </p>
+
+            <!-- New CV View Button -->
+            <div class="pt-2 flex flex-wrap gap-4">
+              <button onclick="openCvModal()" class="inline-flex items-center px-6 py-3 border border-zinc-700 text-white hover:bg-white hover:text-black transition-all text-sm tracking-widest uppercase rounded-sm">
+                <i class="fa-solid fa-file-pdf mr-2"></i> View New CV
+              </button>
+              <a href="#contact" class="inline-flex items-center px-6 py-3 bg-zinc-900 border border-zinc-800 text-zinc-300 hover:text-white hover:border-zinc-600 transition-all text-sm tracking-widest uppercase rounded-sm">
+                <i class="fa-regular fa-paper-plane mr-2"></i> Discuss a Role
+              </a>
+            </div>
+
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6 pt-8 border-t border-zinc-800 mt-8">
+              <div>
+                <h4 class="text-3xl text-white font-light">7+</h4>
+                <p class="text-xs text-zinc-500 mt-1 uppercase tracking-wider">Years Exp.</p>
+              </div>
+              <div>
+                <h4 class="text-3xl text-white font-light">4</h4>
+                <p class="text-xs text-zinc-500 mt-1 uppercase tracking-wider">Major Brands</p>
+              </div>
+              <div>
+                <h4 class="text-3xl text-white font-light">AI</h4>
+                <p class="text-xs text-zinc-500 mt-1 uppercase tracking-wider">Integrated</p>
+              </div>
+              <div>
+                <h4 class="text-3xl text-white font-light">360&deg;</h4>
+                <p class="text-xs text-zinc-500 mt-1 uppercase tracking-wider">Shoot to Ads</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO BY EXPERIENCE SECTION -->
+    <section id="portfolio" class="py-24">
+      <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <div class="flex flex-col md:flex-row md:justify-between md:items-end mb-16 gap-4">
+          <div>
+            <h2 class="text-sm tracking-widest text-zinc-500 uppercase mb-4">Selected Works by Experience</h2>
+            <h3 class="text-4xl font-light text-white">Visual Capabilities</h3>
+            <p class="text-zinc-500 mt-2 text-sm">Click any experience card to explore photos, graphic designs, and videos.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+
+          <!-- 01. FRAG (Oman) -->
+          <div onclick="openGallery('frag')" class="group relative overflow-hidden h-[400px] bg-zinc-900 cursor-pointer border border-zinc-800/80 rounded-sm">
+            <img
+              id="thumb-frag"
+              src="./Gemini_Generated_Image_40k17y40k17y40k1.jpg"
+              onerror="this.onerror=null; this.src='https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&q=80&w=1200';"
+              alt="FRAG Oman — The Premium Mixology Perfume"
+              class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/35 to-transparent pointer-events-none"></div>
+            <div class="absolute top-6 right-6 px-3 py-1 bg-zinc-950/80 backdrop-blur-sm border border-zinc-800 text-[11px] tracking-widest uppercase text-zinc-300 rounded-sm">
+              <span id="count-frag">0 Works</span>
+            </div>
+            <div class="absolute bottom-8 left-8 right-8">
+              <p class="text-xs tracking-widest text-zinc-400 uppercase mb-2">01 &bull; FRAG (Oman) &bull; Aug 2026 – Nov 2026</p>
+              <h4 class="text-2xl text-white font-light">Brand Visuals, Campaigns &amp; Meta Ads</h4>
+              <p class="text-xs text-zinc-400 mt-2">FRAG — The Premium Mixology &bull; Aroma &amp; Perfume Photography, Videography &amp; Meta Ads</p>
+            </div>
+          </div>
+
+          <!-- 02. SLIDEX MEDIA -->
+          <div onclick="openGallery('slidex')" class="group relative overflow-hidden h-[400px] bg-zinc-900 cursor-pointer border border-zinc-800/80 rounded-sm">
+            <img
+              id="thumb-slidex"
+              src="https://i.postimg.cc/ThvDCgL4/ee53ddddc8801eaa90470f5c25934df9.jpg"
+              onerror="this.onerror=null; this.src='https://placehold.co/900x700/18181b/71717a?text=Slidex+Media';"
+              alt="Slidex Media Commercial Photography"
+              class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/35 to-transparent pointer-events-none"></div>
+            <div class="absolute top-6 right-6 px-3 py-1 bg-zinc-950/80 backdrop-blur-sm border border-zinc-800 text-[11px] tracking-widest uppercase text-zinc-300 rounded-sm">
+              <span id="count-slidex">0 Works</span>
+            </div>
+            <div class="absolute bottom-8 left-8 right-8">
+              <p class="text-xs tracking-widest text-zinc-400 uppercase mb-2">02 &bull; SLIDEX MEDIA &bull; 2019 – Present</p>
+              <h4 class="text-2xl text-white font-light">Commercial Studio &amp; Diverse Photography</h4>
+              <p class="text-xs text-zinc-400 mt-2">Portrait, Food, Product Shoots &amp; Freelance Brand Campaigns</p>
+            </div>
+          </div>
+
+          <!-- 03. AJC Jewel Manufacturers Ltd -->
+          <div onclick="openGallery('ajc')" class="group relative overflow-hidden h-[400px] bg-zinc-900 cursor-pointer border border-zinc-800/80 rounded-sm">
+            <img
+              id="thumb-ajc"
+              src="https://i.postimg.cc/qqGf67QS/f1.jpg"
+              onerror="this.onerror=null; this.src='https://placehold.co/900x700/18181b/71717a?text=AJC+Jewel';"
+              alt="AJC Jewel Manufacturers Photography"
+              class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/35 to-transparent pointer-events-none"></div>
+            <div class="absolute top-6 right-6 px-3 py-1 bg-zinc-950/80 backdrop-blur-sm border border-zinc-800 text-[11px] tracking-widest uppercase text-zinc-300 rounded-sm">
+              <span id="count-ajc">0 Works</span>
+            </div>
+            <div class="absolute bottom-8 left-8 right-8">
+              <p class="text-xs tracking-widest text-zinc-400 uppercase mb-2">03 &bull; AJC Jewel Manufacturers Ltd &bull; 2 Years</p>
+              <h4 class="text-2xl text-white font-light">Luxury Jewelry Photography &amp; Reels</h4>
+              <p class="text-xs text-zinc-400 mt-2">High-End Macro Retouching, Digital Catalogs &amp; Campaign Videos</p>
+            </div>
+          </div>
+
+          <!-- 04. TipTop Furniture Pvt Ltd -->
+          <div onclick="openGallery('tiptop')" class="group relative overflow-hidden h-[400px] bg-zinc-900 cursor-pointer border border-zinc-800/80 rounded-sm">
+            <img
+              id="thumb-tiptop"
+              src="https://i.postimg.cc/BZVW1gPz/254298211-1018353398953781-103732256308318300-n.jpg"
+              onerror="this.onerror=null; this.src='https://placehold.co/900x700/18181b/71717a?text=TipTop+Furniture';"
+              alt="TipTop Furniture Photography"
+              class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/35 to-transparent pointer-events-none"></div>
+            <div class="absolute top-6 right-6 px-3 py-1 bg-zinc-950/80 backdrop-blur-sm border border-zinc-800 text-[11px] tracking-widest uppercase text-zinc-300 rounded-sm">
+              <span id="count-tiptop">0 Works</span>
+            </div>
+            <div class="absolute bottom-8 left-8 right-8">
+              <p class="text-xs tracking-widest text-zinc-400 uppercase mb-2">04 &bull; TipTop Furniture Pvt Ltd &bull; 1 Year</p>
+              <h4 class="text-2xl text-white font-light">Furniture Catalogs &amp; E-Commerce Visuals</h4>
+              <p class="text-xs text-zinc-400 mt-2">Studio Product Shoots, Color Correction &amp; Listing Optimization</p>
+            </div>
+          </div>
+
+          <!-- 05. Digital Marketing & Creative Design (Full Width Balanced 5th Card) -->
+          <div onclick="openGallery('digital')" class="group relative overflow-hidden h-[400px] bg-zinc-900 cursor-pointer md:col-span-2 border border-zinc-800/80 rounded-sm">
+            <img
+              id="thumb-digital"
+              src="https://i.postimg.cc/WbR6hnkR/cb88d7323b243657060c9bb4546f065d.jpg"
+              onerror="this.onerror=null; this.src='https://placehold.co/1200x600/18181b/71717a?text=Digital+Marketing+%26+Design';"
+              alt="Digital Marketing & Graphic Design"
+              class="w-full h-full object-cover opacity-60 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-zinc-950/40 to-transparent pointer-events-none"></div>
+            <div class="absolute top-6 right-6 px-3 py-1 bg-zinc-950/80 backdrop-blur-sm border border-zinc-800 text-[11px] tracking-widest uppercase text-zinc-300 rounded-sm">
+              <span id="count-digital">0 Works</span>
+            </div>
+            <div class="absolute bottom-8 left-8 right-8">
+              <p class="text-xs tracking-widest text-zinc-400 uppercase mb-2">05 &bull; Digital Marketing &amp; Creative Campaigns</p>
+              <h4 class="text-2xl md:text-3xl text-white font-light">Social Media Posters, Commercial Reels &amp; Brand Design</h4>
+              <p class="text-xs text-zinc-400 mt-2">Meta Ads Creatives, Festival Campaigns, Promotional Graphics &amp; Short-Form Videos</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- BEHIND THE SCENES SECTION -->
+    <section id="bts" class="py-24 bg-zinc-950 border-t border-zinc-900/60">
+      <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <div class="flex justify-between items-end mb-12">
+          <div>
+            <h2 class="text-sm tracking-widest text-zinc-500 uppercase mb-4">On Location</h2>
+            <h3 class="text-4xl font-light text-white">Behind The Scenes</h3>
+            <p class="text-zinc-500 mt-2 text-sm">Hover to preview or click any video to play in full screen.</p>
+          </div>
+        </div>
+
+        <!-- Dynamic BTS Videos Grid -->
+        <div id="bts-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated dynamically with preloaded + cloud BTS videos -->
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE TIMELINE SECTION -->
+    <section id="experience" class="py-24 bg-zinc-900/30 border-t border-zinc-900/60">
+      <div class="max-w-5xl mx-auto px-6 md:px-12">
+        <h2 class="text-sm tracking-widest text-zinc-500 uppercase mb-4 text-center">Career Journey</h2>
+        <h3 class="text-4xl font-light text-white mb-16 text-center">Professional Experience</h3>
+
+        <div class="space-y-12">
+
+          <!-- Experience 1: FRAG (Oman) -->
+          <div class="relative pl-8 md:pl-0">
+            <div class="hidden md:block absolute left-1/2 w-px h-full bg-zinc-800 transform -translate-x-1/2 top-2"></div>
+            <div class="md:flex items-start justify-between w-full">
+              <div class="md:w-5/12 text-left md:text-right md:pr-8 mb-4 md:mb-0">
+                <h4 class="text-xl text-white font-light">Digital Marketing Executive</h4>
+                <p class="text-zinc-500 text-sm mt-1">Aug 2026 – Nov 2026</p>
+              </div>
+              <div class="absolute left-0 md:left-1/2 w-4 h-4 rounded-full bg-white border-4 border-zinc-950 transform -translate-x-2 md:-translate-x-1/2 mt-1.5 z-10"></div>
+              <div class="md:w-5/12 md:pl-8">
+                <h5 class="text-lg text-white font-medium mb-2">FRAG (Oman)</h5>
+                <p class="text-zinc-400 text-sm leading-relaxed mb-4">
+                  Produced brand and product photography and videography with full editing. Designed graphics and campaign materials, led creative direction, managed social media accounts end-to-end, and planned/monitored Meta Ads campaigns to strengthen online visibility.
+                </p>
+                <button onclick="openGallery('frag')" class="text-xs tracking-widest uppercase text-white border-b border-zinc-600 hover:border-white pb-1 transition-colors inline-flex items-center gap-2">
+                  View FRAG Works <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Experience 2: SLIDEX MEDIA -->
+          <div class="relative pl-8 md:pl-0">
+            <div class="hidden md:block absolute left-1/2 w-px h-full bg-zinc-800 transform -translate-x-1/2 top-2"></div>
+            <div class="md:flex items-start justify-between w-full md:flex-row-reverse">
+              <div class="md:w-5/12 text-left md:pl-8 mb-4 md:mb-0">
+                <h4 class="text-xl text-white font-light">Founder &amp; Photographer / Videographer</h4>
+                <p class="text-zinc-500 text-sm mt-1">2019 – Present</p>
+              </div>
+              <div class="absolute left-0 md:left-1/2 w-4 h-4 rounded-full bg-zinc-400 border-4 border-zinc-950 transform -translate-x-2 md:-translate-x-1/2 mt-1.5 z-10"></div>
+              <div class="md:w-5/12 md:pr-8 md:text-right">
+                <h5 class="text-lg text-white font-medium mb-2">SLIDEX MEDIA</h5>
+                <p class="text-zinc-400 text-sm leading-relaxed mb-4">
+                  Founded and operate a freelance creative studio delivering commercial product, jewelry, food, and brand photography &amp; videography, studio lighting setups, social media posters, digital marketing strategy, and end-to-end client workflow management.
+                </p>
+                <button onclick="openGallery('slidex')" class="text-xs tracking-widest uppercase text-white border-b border-zinc-600 hover:border-white pb-1 transition-colors inline-flex items-center gap-2">
+                  View Slidex Works <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Experience 3: AJC Jewel Manufacturers Ltd -->
+          <div class="relative pl-8 md:pl-0">
+            <div class="hidden md:block absolute left-1/2 w-px h-full bg-zinc-800 transform -translate-x-1/2 top-2"></div>
+            <div class="md:flex items-start justify-between w-full">
+              <div class="md:w-5/12 text-left md:text-right md:pr-8 mb-4 md:mb-0">
+                <h4 class="text-xl text-white font-light">Jewelry Photographer, Videographer &amp; Editor</h4>
+                <p class="text-zinc-500 text-sm mt-1">2 Years &bull; Listed on Indian Stock Market</p>
+              </div>
+              <div class="absolute left-0 md:left-1/2 w-4 h-4 rounded-full bg-zinc-600 border-4 border-zinc-950 transform -translate-x-2 md:-translate-x-1/2 mt-1.5 z-10"></div>
+              <div class="md:w-5/12 md:pl-8">
+                <h5 class="text-lg text-white font-medium mb-2">AJC Jewel Manufacturers Ltd</h5>
+                <p class="text-zinc-400 text-sm leading-relaxed mb-4">
+                  Shot high-end jewelry photography and videography with advanced retouching for digital catalogs and ad campaigns. Designed promotional posters and managed social media content and e-commerce product listings.
+                </p>
+                <button onclick="openGallery('ajc')" class="text-xs tracking-widest uppercase text-white border-b border-zinc-600 hover:border-white pb-1 transition-colors inline-flex items-center gap-2">
+                  View AJC Works <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Experience 4: TipTop Furniture Pvt Ltd -->
+          <div class="relative pl-8 md:pl-0">
+            <div class="md:flex items-start justify-between w-full md:flex-row-reverse">
+              <div class="md:w-5/12 text-left md:pl-8 mb-4 md:mb-0">
+                <h4 class="text-xl text-white font-light">Photographer &amp; Videographer</h4>
+                <p class="text-zinc-500 text-sm mt-1">1 Year</p>
+              </div>
+              <div class="absolute left-0 md:left-1/2 w-4 h-4 rounded-full bg-zinc-700 border-4 border-zinc-950 transform -translate-x-2 md:-translate-x-1/2 mt-1.5 z-10"></div>
+              <div class="md:w-5/12 md:pr-8 md:text-right">
+                <h5 class="text-lg text-white font-medium mb-2">TipTop Furniture Pvt Ltd</h5>
+                <p class="text-zinc-400 text-sm leading-relaxed mb-4">
+                  Shot product photography and videography for furniture catalogs and e-commerce platforms. Edited images, cleaned backgrounds, performed color correction, and managed product uploads and listing optimization.
+                </p>
+                <button onclick="openGallery('tiptop')" class="text-xs tracking-widest uppercase text-white border-b border-zinc-600 hover:border-white pb-1 transition-colors inline-flex items-center gap-2">
+                  View TipTop Works <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS, TOOLS, EDUCATION & CERTIFICATIONS SECTION -->
+    <section id="skills" class="py-24 border-t border-zinc-900/60">
+      <div class="max-w-7xl mx-auto px-6 md:px-12">
+        <div class="text-center mb-16">
+          <h2 class="text-sm tracking-widest text-zinc-500 uppercase mb-4">Technical Arsenal</h2>
+          <h3 class="text-4xl font-light text-white">Software, AI &amp; Marketing Tools</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div class="bg-zinc-900/50 p-8 border border-zinc-800 hover:border-zinc-600 transition-colors rounded-sm">
+            <i class="fa-solid fa-camera text-zinc-400 text-3xl mb-6"></i>
+            <h4 class="text-xl text-white font-light mb-6">Photo &amp; Design</h4>
+            <ul class="space-y-3 text-sm text-zinc-400">
+              <li class="flex items-center"><div class="w-1.5 h-1.5 bg-white rounded-full mr-3"></div> Adobe Photoshop</li>
+              <li class="flex items-center"><div class="w-1.5 h-1.5 bg-white rounded-full mr-3"></div> Adobe Lightroom</li>
+              <li class="flex items-center"><div class="w-1.5 h-1.5 bg-white rounded-full mr-3"></div> Adobe Illustrator</li>
+              <li class="flex items-center"><div class="w-1.5 h-1.5 bg-white rounded-full mr-3"></div> Canva</li>
+            </ul>
+          </div>
+
+          <div class="bg-zinc-900/50 p-8 border border-zinc-800 hover:border-zinc-600 transition-colors rounded-sm">
+            <i class="fa-solid fa-video text-zinc-400 text-3xl mb-6"></i>
+            <h4 class="text-xl text-white font-light mb-6">Video Editing</h4>
+            <ul class="space-y-3 text-sm text-zinc-400">
+              <li class="flex items-center"><div class="w-1.5 h-1.5 bg-white rounded-full mr-3"></div> Adobe Premiere Pro</li>
+              <li class="flex items-center"><div class="w-1.5 h-1.5 bg-white rounded-full mr-3"></div> CapCut</li>
+              <li class="flex items-center"><div class="w-1.5 h-1.5 bg-white rounded-full mr-3"></div> Wondershare Filmora</li>
+            </ul>
+          </div>
+
+          <div class="bg-zinc-900/50 p-8 border border-zinc-800 hover:border-zinc-600 transition-colors rounded-sm">
+            <i class="fa-solid fa-wand-magic-sparkles text-zinc-400 text-3xl mb-6"></i>
+            <h4 class="text-xl text-white font-light mb-6">AI Creative Tools</h4>
+            <ul class="space-y-3 text-sm text-zinc-400">
+              <li class="flex items-center"><div class="w-1.5 h-1.5 bg-white rounded-full mr-3"></div> ChatGPT</li>
+              <li class="flex items-center"><div class="w-1.5 h-1.5 bg-white rounded-full mr-3"></div> Claude</li>
+              <li class="flex items-center"><div class="w-1.5 h-1.5 bg-white rounded-full mr-3"></div> Veo 3.1</li>
+              <li class="flex items-center"><div class="w-1.5 h-1.5 bg-white rounded-full mr-3"></div> ElevenLabs</li>
+            </ul>
+          </div>
+
+          <div class="bg-zinc-900/50 p-8 border border-zinc-800 hover:border-zinc-600 transition-colors rounded-sm">
+            <i class="fa-solid fa-bullhorn text-zinc-400 text-3xl mb-6"></i>
+            <h4 class="text-xl text-white font-light mb-6">Digital Marketing</h4>
+            <ul class="space-y-3 text-sm text-zinc-400">
+              <li class="flex items-center"><div class="w-1.5 h-1.5 bg-white rounded-full mr-3"></div> Meta Business Suite &amp; Ads</li>
+              <li class="flex items-center"><div class="w-1.5 h-1.5 bg-white rounded-full mr-3"></div> Google Business Profile</li>
+              <li class="flex items-center"><div class="w-1.5 h-1.5 bg-white rounded-full mr-3"></div> Social Media Management</li>
+              <li class="flex items-center"><div class="w-1.5 h-1.5 bg-white rounded-full mr-3"></div> Shopify, WordPress &amp; Woo</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Education & Certifications Grid -->
+        <div class="grid md:grid-cols-2 gap-8 mt-12">
+          <div class="bg-zinc-900/40 p-8 border border-zinc-800/80 rounded-sm">
+            <h4 class="text-xs tracking-widest uppercase text-zinc-500 mb-6 flex items-center gap-2">
+              <i class="fa-solid fa-graduation-cap text-zinc-400"></i> Education
+            </h4>
+            <div class="space-y-5">
+              <div class="flex justify-between items-baseline border-b border-zinc-800/60 pb-3">
+                <div>
+                  <p class="text-white font-light">Bachelor of Arts (BA) English</p>
+                  <p class="text-xs text-zinc-500 mt-0.5">University of Calicut</p>
+                </div>
+                <span class="text-xs text-zinc-500 tracking-wider">2020</span>
+              </div>
+              <div class="flex justify-between items-baseline border-b border-zinc-800/60 pb-3">
+                <div>
+                  <p class="text-white font-light">VHSE</p>
+                  <p class="text-xs text-zinc-500 mt-0.5">Kerala Board</p>
+                </div>
+                <span class="text-xs text-zinc-500 tracking-wider">2017</span>
+              </div>
+              <div class="flex justify-between items-baseline">
+                <div>
+                  <p class="text-white font-light">SSLC</p>
+                  <p class="text-xs text-zinc-500 mt-0.5">Board of Secondary Education, Kerala</p>
+                </div>
+                <span class="text-xs text-zinc-500 tracking-wider">2015</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-zinc-900/40 p-8 border border-zinc-800/80 rounded-sm">
+            <h4 class="text-xs tracking-widest uppercase text-zinc-500 mb-6 flex items-center gap-2">
+              <i class="fa-solid fa-award text-zinc-400"></i> Certifications &amp; Training
+            </h4>
+            <div class="space-y-5">
+              <div class="flex justify-between items-baseline border-b border-zinc-800/60 pb-3">
+                <div>
+                  <p class="text-white font-light">AI-Integrated Digital Marketing</p>
+                  <p class="text-xs text-zinc-500 mt-0.5">The Tet Skills</p>
+                </div>
+                <span class="text-xs text-zinc-500 tracking-wider">Feb – May 2026</span>
+              </div>
+              <div class="flex justify-between items-baseline border-b border-zinc-800/60 pb-3">
+                <div>
+                  <p class="text-white font-light">Digital Marketing Internship</p>
+                  <p class="text-xs text-zinc-500 mt-0.5">Team Ynes</p>
+                </div>
+                <span class="text-xs text-zinc-500 tracking-wider">Feb – May 2026</span>
+              </div>
+              <div class="flex justify-between items-baseline">
+                <div>
+                  <p class="text-white font-light">Online Photography Masterclass</p>
+                  <p class="text-xs text-zinc-500 mt-0.5">Udemy (14.5 Hours)</p>
+                </div>
+                <span class="text-xs text-zinc-500 tracking-wider">2018</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact" class="py-24 bg-white text-zinc-950">
+      <div class="max-w-7xl mx-auto px-6 md:px-12 grid md:grid-cols-2 gap-16 items-center">
+        <div>
+          <h2 class="text-sm tracking-widest text-zinc-500 uppercase mb-4">Get In Touch</h2>
+          <h3 class="text-4xl md:text-5xl font-light mb-8">Let's create something <br /><span class="font-bold">exceptional.</span></h3>
+
+          <div class="space-y-6 mt-12">
+            <a href="mailto:anaskavungal2@gmail.com" class="flex items-center text-lg hover:text-zinc-500 transition-colors">
+              <div class="w-12 h-12 bg-zinc-100 flex items-center justify-center rounded-full mr-6 shrink-0">
+                <i class="fa-solid fa-envelope text-xl"></i>
+              </div>
+              <span class="break-all">anaskavungal2@gmail.com</span>
+            </a>
+            <a href="tel:+919539796546" class="flex items-center text-lg hover:text-zinc-500 transition-colors">
+              <div class="w-12 h-12 bg-zinc-100 flex items-center justify-center rounded-full mr-6 shrink-0">
+                <i class="fa-solid fa-phone text-xl"></i>
+              </div>
+              +91 9539796546
+            </a>
+            <div class="flex items-center text-lg">
+              <div class="w-12 h-12 bg-zinc-100 flex items-center justify-center rounded-full mr-6 shrink-0">
+                <i class="fa-solid fa-location-dot text-xl"></i>
+              </div>
+              India &bull; Open to Relocation (GCC / International)
+            </div>
+          </div>
+
+          <div class="flex gap-4 mt-12">
+            <a href="https://www.instagram.com/an_as_kavungal?igsh=MWsxdGNmaWtyYndjbA==" target="_blank" rel="noopener noreferrer" class="w-10 h-10 border border-zinc-300 flex items-center justify-center rounded-full hover:bg-zinc-950 hover:text-white transition-colors" aria-label="Instagram">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="https://www.linkedin.com/in/anas-kavungal-10821a160" target="_blank" rel="noopener noreferrer" class="w-10 h-10 border border-zinc-300 flex items-center justify-center rounded-full hover:bg-zinc-950 hover:text-white transition-colors" aria-label="LinkedIn">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-zinc-50 p-8 md:p-12 border border-zinc-200 rounded-sm">
+          <form id="contact-form" onsubmit="submitForm(event)" class="space-y-6">
+            <input type="hidden" name="access_key" value="7eaa9606-20a9-480c-ac94-27252bce0b84" />
+            <input type="checkbox" name="botcheck" class="hidden" style="display: none;" />
+
+            <div>
+              <label class="block text-xs tracking-widest uppercase text-zinc-500 mb-2">Name</label>
+              <input type="text" name="name" required class="w-full bg-transparent border-b border-zinc-300 focus:border-zinc-950 py-2 outline-none transition-colors" placeholder="Your name" />
+            </div>
+            <div>
+              <label class="block text-xs tracking-widest uppercase text-zinc-500 mb-2">Email</label>
+              <input type="email" name="email" required class="w-full bg-transparent border-b border-zinc-300 focus:border-zinc-950 py-2 outline-none transition-colors" placeholder="Your email" />
+            </div>
+            <div>
+              <label class="block text-xs tracking-widest uppercase text-zinc-500 mb-2">Project Details</label>
+              <textarea name="message" required class="w-full bg-transparent border-b border-zinc-300 focus:border-zinc-950 py-2 outline-none transition-colors h-24 resize-none" placeholder="Tell me about your project or role..."></textarea>
+            </div>
+            <button type="submit" id="submit-btn" class="w-full bg-zinc-950 text-white py-4 text-sm tracking-widest uppercase hover:bg-zinc-800 transition-colors mt-4 rounded-sm">
+              Send Message
+            </button>
+            <div id="form-message" class="hidden mt-4 text-sm text-center font-medium"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-zinc-950 py-8 border-t border-zinc-900 text-center text-zinc-500 text-sm">
+      <div class="max-w-7xl mx-auto px-6 md:px-12 flex flex-col md:flex-row justify-between items-center gap-4">
+        <p>&copy; <span id="year"></span> Anas K. All rights reserved.</p>
+        <div class="flex items-center gap-6">
+          <span class="flex items-center gap-2 text-xs text-zinc-600">
+            <span id="cloud-dot" class="w-1.5 h-1.5 rounded-full bg-yellow-500 animate-pulse"></span>
+            <span id="cloud-label">Connecting...</span>
+          </span>
+          <button onclick="openAdmin()" class="text-zinc-500 hover:text-white transition-colors text-xs tracking-widest uppercase flex items-center gap-2 border border-zinc-800 hover:border-zinc-600 px-3.5 py-2 rounded-sm">
+            <i class="fa-solid fa-lock"></i> Admin Login
+          </button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ==================== GALLERY VIEW ==================== -->
+  <div id="gallery-view" class="hidden min-h-screen bg-zinc-950 text-zinc-300 pb-24">
+    <div class="pt-32 max-w-7xl mx-auto px-6 md:px-12">
+      <button onclick="closeGallery()" class="flex items-center text-sm tracking-widest uppercase text-zinc-400 hover:text-white transition-colors mb-10">
+        <i class="fa-solid fa-arrow-left mr-2"></i> Back to Portfolio
+      </button>
+
+      <p id="gallery-client" class="text-sm tracking-widest text-zinc-500 uppercase mb-2">Client Name</p>
+      <h1 id="gallery-title" class="text-4xl md:text-5xl font-light text-white mb-4">Project Title</h1>
+      <p id="gallery-desc" class="text-zinc-400 max-w-2xl text-lg font-light mb-8">Project description goes here.</p>
+
+      <div class="flex justify-between items-center border-b border-zinc-800 pb-5 mb-8">
+        <h3 class="text-xl text-white font-light">Project Gallery</h3>
+        <span id="gallery-count-pill" class="text-xs tracking-widest uppercase text-zinc-500">0 Items</span>
+      </div>
+
+      <!-- Dynamic Category Filter Tabs -->
+      <div id="gallery-folders" class="flex space-x-6 mb-8 overflow-x-auto pb-2 scrollbar-hide">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Gallery Items Grid -->
+      <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADMIN VIEW (BACKEND CMS) ==================== -->
+  <div id="admin-view" class="hidden min-h-screen bg-zinc-950 text-zinc-300 pb-24 pt-28">
+    <div class="max-w-7xl mx-auto px-6 md:px-12">
+      <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-8 border-b border-zinc-800 pb-6">
+        <div>
+          <h1 class="text-3xl font-light text-white flex items-center">
+            <i class="fa-solid fa-sliders mr-3 text-zinc-500"></i> Backend Dashboard
+          </h1>
+          <p class="text-zinc-500 mt-1 text-sm">Upload and permanently manage photos, designs, and videos across all experience sections.</p>
+        </div>
+        <div class="flex items-center gap-3">
+          <span id="admin-cloud-badge" class="px-3 py-1.5 rounded-md bg-zinc-900 border border-zinc-800 text-xs text-zinc-400 flex items-center gap-2">
+            <span id="admin-cloud-dot" class="w-2 h-2 rounded-full bg-yellow-500 animate-pulse"></span>
+            <span id="admin-cloud-text">Connecting...</span>
+          </span>
+          <button onclick="closeAdmin()" class="bg-zinc-800 hover:bg-zinc-700 text-white px-5 py-2.5 rounded-md text-xs tracking-widest uppercase transition-colors">
+            Exit Admin
+          </button>
+        </div>
+      </div>
+
+      <!-- LOGIN GATE -->
+      <div id="admin-login-section" class="max-w-md mx-auto bg-zinc-900 border border-zinc-800 p-8 rounded-md mt-12 shadow-2xl">
+        <div class="text-center mb-8">
+          <div class="w-16 h-16 bg-zinc-800 rounded-full flex items-center justify-center mx-auto mb-4 border border-zinc-700">
+            <i class="fa-solid fa-lock text-2xl text-white"></i>
+          </div>
+          <h3 class="text-2xl text-white font-light">Admin Access</h3>
+          <p class="text-zinc-500 text-sm mt-2">Enter your studio credentials to manage portfolio uploads.</p>
+        </div>
+        <form onsubmit="verifyAdminLogin(event)" class="space-y-4">
+          <div>
+            <label class="block text-xs tracking-widest uppercase text-zinc-500 mb-2">User ID</label>
+            <input type="text" id="login-userid" required class="w-full bg-zinc-950 border border-zinc-800 text-white p-3 rounded-md outline-none focus:border-white transition-colors" placeholder="Enter User ID" />
+          </div>
+          <div>
+            <label class="block text-xs tracking-widest uppercase text-zinc-500 mb-2">Password</label>
+            <input type="password" id="login-password" required class="w-full bg-zinc-950 border border-zinc-800 text-white p-3 rounded-md outline-none focus:border-white transition-colors" placeholder="Enter Password" />
+          </div>
+          <button type="submit" class="w-full bg-white text-black py-3.5 rounded-md text-sm tracking-widest uppercase font-semibold hover:bg-zinc-200 transition-colors mt-4">
+            Login to Dashboard
+          </button>
+          <p id="login-error" class="text-red-400 text-sm mt-4 hidden text-center bg-red-500/10 py-2.5 px-3 rounded-md border border-red-500/20">
+            Invalid User ID or Password!
+          </p>
+        </form>
+      </div>
+
+      <!-- UNLOCKED ADMIN WORKSPACE -->
+      <div id="admin-dashboard-section" class="hidden space-y-8">
+        <!-- Info Banner when running offline / external hosting without Firebase config -->
+        <div id="admin-cloud-warning" class="hidden bg-amber-500/10 border border-amber-500/30 rounded-md p-4 text-xs text-amber-200 flex items-start gap-3">
+          <i class="fa-solid fa-database text-amber-400 text-base mt-0.5"></i>
+          <div class="space-y-1">
+            <p class="font-semibold text-amber-300 uppercase tracking-wider">Browser Storage Mode Active (Survives Refresh)</p>
+            <p class="text-amber-200/85 leading-relaxed">
+              Your uploads are saved permanently in this browser's IndexedDB database and will stay even after refreshing. To sync across all visitors on GitHub Pages, paste your free Firebase Web App config into <code class="bg-black/40 px-1.5 py-0.5 rounded text-white">CUSTOM_FIREBASE_CONFIG</code> in this HTML file.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8">
+          <!-- Left Controls Sidebar -->
+          <div class="lg:col-span-5 bg-zinc-900 border border-zinc-800 p-6 rounded-md h-fit space-y-5">
+            <h3 class="text-xl text-white font-light border-b border-zinc-800 pb-3 flex items-center gap-2">
+              <i class="fa-solid fa-cloud-arrow-up text-zinc-400"></i> Upload New Work
+            </h3>
+
+            <!-- Select Experience Section -->
+            <div>
+              <label class="block text-xs tracking-widest uppercase text-zinc-500 mb-2">1. Select Experience Section</label>
+              <select id="admin-project" onchange="loadAdminCategories()" class="w-full bg-zinc-950 border border-zinc-800 text-white p-3 rounded-md outline-none focus:border-white transition-colors">
+                <option value="frag">01. FRAG (Oman) — Aug–Nov 2026</option>
+                <option value="slidex">02. SLIDEX MEDIA (2019–Present)</option>
+                <option value="ajc">03. AJC Jewel Manufacturers Ltd</option>
+                <option value="tiptop">04. TipTop Furniture Pvt Ltd</option>
+                <option value="digital">05. Digital Marketing &amp; Design</option>
+                <option value="bts">06. Behind The Scenes (BTS)</option>
+              </select>
+            </div>
+
+            <!-- Select Category / Tab -->
+            <div>
+              <label class="block text-xs tracking-widest uppercase text-zinc-500 mb-2">2. Select Work Category</label>
+              <select id="admin-category" onchange="onAdminCategoryChange()" class="w-full bg-zinc-950 border border-zinc-800 text-white p-3 rounded-md outline-none focus:border-white transition-colors">
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+
+            <!-- Work Title -->
+            <div>
+              <label class="block text-xs tracking-widest uppercase text-zinc-500 mb-2">3. Work Title / Caption (Optional)</label>
+              <input type="text" id="admin-title" placeholder="e.g., FRAG Oud Campaign, Diamond Necklace Shoot..." class="w-full bg-zinc-950 border border-zinc-800 text-white p-3 rounded-md outline-none focus:border-white transition-colors" />
+            </div>
+
+            <!-- Device Image Upload Box -->
+            <div id="admin-file-upload-box" class="space-y-2">
+              <label class="block text-xs tracking-widest uppercase text-zinc-500">4A. Upload Image / Design From Device</label>
+              <label for="admin-file-input" class="flex flex-col items-center justify-center w-full border border-dashed border-zinc-700 hover:border-white bg-zinc-950/80 rounded-md p-5 cursor-pointer transition-colors text-center">
+                <i class="fa-solid fa-image text-2xl text-zinc-500 mb-2"></i>
+                <span class="text-xs text-zinc-300 font-medium">Click to choose Photo or Graphic Design</span>
+                <span class="text-[11px] text-zinc-500 mt-1">Auto-optimized for permanent cloud storage</span>
+                <input type="file" id="admin-file-input" accept="image/*" class="hidden" onchange="handleAdminFileSelect(event)" />
+              </label>
+
+              <!-- Staged Image Preview -->
+              <div id="staged-file-preview" class="hidden flex items-center gap-3 p-2.5 bg-zinc-950 border border-zinc-800 rounded-md">
+                <img id="staged-thumb" src="" alt="Preview" class="w-12 h-12 rounded object-cover border border-zinc-700 shrink-0" />
+                <div class="min-w-0 flex-1">
+                  <p id="staged-name" class="text-xs text-white truncate">image.jpg</p>
+                  <p id="staged-meta" class="text-[11px] text-emerald-400">Ready</p>
+                </div>
+                <button type="button" onclick="resetStagedFile()" class="text-zinc-400 hover:text-red-400 p-1.5" aria-label="Remove staged file">
+                  <i class="fa-solid fa-xmark"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Direct URL Input -->
+            <div>
+              <label id="admin-url-label" class="block text-xs tracking-widest uppercase text-zinc-500 mb-2">4B. Or Paste Direct Image URL</label>
+              <input type="text" id="admin-url" placeholder="https://i.postimg.cc/... or any direct image link" class="w-full bg-zinc-950 border border-zinc-800 text-white p-3 rounded-md outline-none focus:border-white transition-colors" />
+            </div>
+
+            <!-- Publish Button -->
+            <button type="button" id="admin-add-btn" onclick="adminAddContent()" class="w-full bg-white text-black py-3.5 rounded-md text-sm tracking-widest uppercase font-semibold hover:bg-zinc-200 transition-colors flex items-center justify-center gap-2">
+              <i class="fa-solid fa-cloud-arrow-up"></i>
+              <span>Publish Permanently</span>
+            </button>
+          </div>
+
+          <!-- Right Preview & Management Column -->
+          <div class="lg:col-span-7 space-y-6">
+            <!-- Section Cover Thumbnail Manager -->
+            <div id="admin-thumb-manager" class="bg-zinc-900 border border-zinc-800 p-5 rounded-md">
+              <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+                <div class="relative w-full sm:w-32 h-28 rounded-sm overflow-hidden border border-zinc-700 bg-zinc-950 shrink-0">
+                  <img id="admin-thumb-preview" src="" alt="Section Cover Thumbnail" class="w-full h-full object-cover" />
+                </div>
+                <div class="flex-1 space-y-2.5 min-w-0">
+                  <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <h4 class="text-sm text-white font-medium flex items-center gap-2">
+                        <i class="fa-solid fa-panorama text-zinc-400"></i>
+                        <span>Section Cover Thumbnail</span>
+                      </h4>
+                      <p id="admin-thumb-section-name" class="text-xs text-zinc-500 mt-0.5">01. FRAG (Oman)</p>
+                    </div>
+                    <button type="button" onclick="resetSectionThumbnail()" class="text-[11px] text-zinc-400 hover:text-white underline underline-offset-4 transition-colors">
+                      Reset Default
+                    </button>
+                  </div>
+
+                  <div class="flex flex-wrap items-center gap-2">
+                    <label for="admin-thumb-file" class="px-3.5 py-2 bg-white text-black hover:bg-zinc-200 text-xs font-semibold uppercase tracking-wider rounded cursor-pointer inline-flex items-center gap-2 transition-colors">
+                      <i class="fa-solid fa-upload"></i> Upload Thumbnail
+                      <input type="file" id="admin-thumb-file" accept="image/*" class="hidden" onchange="handleSectionThumbUpload(event)" />
+                    </label>
+                    <div class="flex-1 min-w-[180px] flex gap-1.5">
+                      <input type="text" id="admin-thumb-url" placeholder="Or paste thumbnail link..." class="w-full bg-zinc-950 border border-zinc-800 text-white text-xs px-3 py-2 rounded outline-none focus:border-white transition-colors" />
+                      <button type="button" onclick="saveSectionThumbUrl()" class="px-3 py-2 bg-zinc-800 hover:bg-zinc-700 text-white text-xs uppercase tracking-wider rounded transition-colors shrink-0">
+                        Save
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Current Contents & Delete Grid -->
+            <div class="bg-zinc-900 border border-zinc-800 p-6 rounded-md min-h-[460px] flex flex-col">
+              <div class="flex flex-wrap justify-between items-center gap-3 mb-5 border-b border-zinc-800 pb-4">
+                <div>
+                  <h3 class="text-xl text-white font-light">Current Contents &amp; Delete Manager</h3>
+                  <p id="admin-grid-subtitle" class="text-xs text-zinc-500 mt-0.5">Manage or delete works in this section</p>
+                </div>
+                <div class="flex items-center gap-2">
+                  <div class="inline-flex rounded-md bg-zinc-950 border border-zinc-800 p-0.5 text-[11px]">
+                    <button type="button" id="admin-filter-all" onclick="setAdminGridMode('all')" class="px-2.5 py-1 rounded bg-white text-black font-semibold transition-colors">
+                      All in Section
+                    </button>
+                    <button type="button" id="admin-filter-cat" onclick="setAdminGridMode('category')" class="px-2.5 py-1 rounded text-zinc-400 hover:text-white transition-colors">
+                      Selected Category
+                    </button>
+                  </div>
+                  <span id="admin-grid-count" class="px-2.5 py-1 bg-zinc-950 border border-zinc-800 rounded text-xs text-zinc-300">0 items</span>
+                </div>
+              </div>
+
+              <div id="admin-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-4 flex-1 content-start">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== NEW CV MODAL (ANAS K CV.PDF) ==================== -->
+  <div id="cv-modal" class="fixed inset-0 z-[105] hidden bg-black/90 backdrop-blur-sm overflow-y-auto p-4 md:p-8">
+    <div class="max-w-4xl mx-auto">
+      <div class="flex justify-between items-center mb-4 no-print">
+        <span class="text-xs tracking-widest uppercase text-zinc-400">Curriculum Vitae — Anas K</span>
+        <div class="flex items-center gap-3">
+          <button onclick="window.print()" class="px-4 py-2 bg-white text-black hover:bg-zinc-200 text-xs tracking-widest uppercase font-semibold rounded-sm flex items-center gap-2 transition-colors">
+            <i class="fa-solid fa-print"></i> Save / Print PDF
+          </button>
+          <button onclick="closeCvModal()" class="w-9 h-9 rounded-sm bg-zinc-800 hover:bg-zinc-700 text-white flex items-center justify-center transition-colors" aria-label="Close CV">
+            <i class="fa-solid fa-xmark text-lg"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Printable A4 CV Sheet -->
+      <div id="cv-printable-sheet" class="bg-white text-zinc-900 rounded-sm shadow-2xl p-6 sm:p-10 md:p-12 space-y-6">
+        <!-- CV Header -->
+        <div class="border-b-2 border-zinc-900 pb-5">
+          <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-zinc-950">ANAS K</h1>
+          <p class="text-sm sm:text-base font-medium text-zinc-700 mt-1">
+            Photographer &amp; Videographer | Video Editor | Digital Marketing Executive
+          </p>
+          <div class="flex flex-wrap gap-x-5 gap-y-1.5 text-xs text-zinc-600 mt-3">
+            <span><i class="fa-solid fa-phone mr-1.5"></i>+91 9539796546</span>
+            <span><i class="fa-solid fa-envelope mr-1.5"></i>anaskavungal2@gmail.com</span>
+            <span><i class="fa-solid fa-globe mr-1.5"></i>anaskavungal.github.io</span>
+            <span><i class="fa-brands fa-linkedin mr-1.5"></i>linkedin.com/in/anas-kavungal</span>
+          </div>
+          <p class="text-xs text-zinc-500 mt-2">Nationality: Indian | Passport valid until: October 2032</p>
+        </div>
+
+        <!-- Professional Summary -->
+        <div>
+          <h2 class="text-xs font-bold tracking-widest uppercase text-zinc-900 border-b border-zinc-300 pb-1 mb-2.5">Professional Summary</h2>
+          <p class="text-sm text-zinc-700 leading-relaxed">
+            Photographer, Videographer and Editor with 7 years of experience in commercial photography, videography, photo and video editing and brand content creation, backed by hands-on digital marketing experience. Produces high-quality visual content for jewelry, furniture and e-commerce brands, from shooting and studio lighting to retouching, graphic design and publishing. Supports brand visibility through social media management and Meta Ads campaigns, and uses AI creative tools to deliver content faster. Seeking a Photography, Videography or Content Creation role with a growing brand, with scope in Digital Marketing.
+          </p>
+        </div>
+
+        <!-- Core Competencies -->
+        <div>
+          <h2 class="text-xs font-bold tracking-widest uppercase text-zinc-900 border-b border-zinc-300 pb-1 mb-2.5">Core Competencies</h2>
+          <ul class="grid sm:grid-cols-2 gap-x-6 gap-y-1.5 text-sm text-zinc-700 list-disc pl-5">
+            <li>Photography &amp; Videography</li>
+            <li>Photo &amp; Video Editing</li>
+            <li>Graphic Design &amp; Creative Campaigns</li>
+            <li>Creative Direction &amp; Content Development</li>
+            <li>Brand Promotion &amp; Visual Branding</li>
+            <li>Digital Marketing Strategy &amp; Execution</li>
+            <li>Social Media Management &amp; Content Creation</li>
+            <li>Meta Ads &amp; Advertising Campaigns</li>
+            <li>E-commerce Listing &amp; Content Optimization</li>
+            <li>Client Communication &amp; Workflow Management</li>
+          </ul>
+        </div>
+
+        <!-- Professional Experience -->
+        <div class="space-y-4">
+          <h2 class="text-xs font-bold tracking-widest uppercase text-zinc-900 border-b border-zinc-300 pb-1">Professional Experience</h2>
+
+          <div>
+            <div class="flex flex-wrap justify-between items-baseline">
+              <h3 class="text-sm font-bold text-zinc-950">FRAG (Oman) — Digital Marketing Executive</h3>
+              <span class="text-xs font-medium text-zinc-500">Aug 2026 – Nov 2026</span>
+            </div>
+            <ul class="text-xs sm:text-sm text-zinc-700 list-disc pl-5 mt-1.5 space-y-1">
+              <li>Produced brand and product photography and videography, including full photo and video editing.</li>
+              <li>Designed graphics and campaign materials, and led creative direction and marketing content development.</li>
+              <li>Managed social media accounts end to end: content planning, creation and publishing.</li>
+              <li>Planned, launched and monitored Meta Ads and advertising campaigns.</li>
+              <li>Supported the digital marketing strategy to strengthen online brand visibility across the company's brands.</li>
+              <li>Supported brand promotion and visual branding across digital platforms.</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap justify-between items-baseline">
+              <h3 class="text-sm font-bold text-zinc-950">SLIDEX MEDIA — Founder &amp; Photographer / Videographer (Freelance Creative Studio)</h3>
+              <span class="text-xs font-medium text-zinc-500">2019 – Present</span>
+            </div>
+            <ul class="text-xs sm:text-sm text-zinc-700 list-disc pl-5 mt-1.5 space-y-1">
+              <li>Founded and run Slidex Media, delivering commercial photography, videography and digital marketing services to multiple clients.</li>
+              <li>Produce professional product, jewelry and brand photography and videography with full editing and retouching, including studio lighting setups and on-location shoots.</li>
+              <li>Design social media posters and promotional creatives for online marketing campaigns.</li>
+              <li>Advise clients on digital marketing, content planning and social media visual strategy.</li>
+              <li>Develop business websites using WordPress and e-commerce platforms.</li>
+              <li>Manage the complete workflow: client communication, shooting, editing and final content delivery.</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap justify-between items-baseline">
+              <h3 class="text-sm font-bold text-zinc-950">AJC Jewel Manufacturers Ltd (Listed on the Indian stock market) — Jewelry Photographer, Videographer &amp; Editor | Digital Marketing</h3>
+              <span class="text-xs font-medium text-zinc-500">2 Years</span>
+            </div>
+            <ul class="text-xs sm:text-sm text-zinc-700 list-disc pl-5 mt-1.5 space-y-1">
+              <li>Shot jewelry photography and videography with high-end editing and retouching for digital catalogs and campaigns.</li>
+              <li>Designed promotional posters and digital catalogs.</li>
+              <li>Managed social media content and e-commerce product listings.</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap justify-between items-baseline">
+              <h3 class="text-sm font-bold text-zinc-950">TipTop Furniture Pvt Ltd — Photographer &amp; Videographer</h3>
+              <span class="text-xs font-medium text-zinc-500">1 Year</span>
+            </div>
+            <ul class="text-xs sm:text-sm text-zinc-700 list-disc pl-5 mt-1.5 space-y-1">
+              <li>Shot product photography and videography for furniture catalogs and e-commerce platforms.</li>
+              <li>Edited images, cleaned backgrounds and corrected color for product listings.</li>
+              <li>Managed product uploads and content optimization for online sales.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Education & Certifications -->
+        <div class="grid sm:grid-cols-2 gap-6">
+          <div>
+            <h2 class="text-xs font-bold tracking-widest uppercase text-zinc-900 border-b border-zinc-300 pb-1 mb-2">Education</h2>
+            <ul class="text-xs sm:text-sm text-zinc-700 space-y-1.5 list-disc pl-5">
+              <li>Bachelor of Arts (BA) English — University of Calicut, 2020</li>
+              <li>VHSE — Kerala Board, 2017</li>
+              <li>SSLC — Board of Secondary Education, Kerala, 2015</li>
+            </ul>
+          </div>
+          <div>
+            <h2 class="text-xs font-bold tracking-widest uppercase text-zinc-900 border-b border-zinc-300 pb-1 mb-2">Certifications &amp; Training</h2>
+            <ul class="text-xs sm:text-sm text-zinc-700 space-y-1.5 list-disc pl-5">
+              <li>AI-Integrated Digital Marketing — The Tet Skills (Feb 2026 – May 2026)</li>
+              <li>Digital Marketing Internship — Team Ynes (Feb 2026 – May 2026)</li>
+              <li>Online Photography Masterclass — Udemy (14.5 hours, 2018)</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Software & Tools -->
+        <div>
+          <h2 class="text-xs font-bold tracking-widest uppercase text-zinc-900 border-b border-zinc-300 pb-1 mb-2">Software &amp; Tools</h2>
+          <div class="text-xs sm:text-sm text-zinc-700 space-y-1">
+            <p><strong class="text-zinc-900">Video Editing:</strong> Adobe Premiere Pro, CapCut, Wondershare Filmora</p>
+            <p><strong class="text-zinc-900">Photo &amp; Design:</strong> Adobe Photoshop, Adobe Lightroom, Adobe Illustrator, Canva</p>
+            <p><strong class="text-zinc-900">AI Creative Tools:</strong> ChatGPT, Claude, Veo 3.1, ElevenLabs</p>
+            <p><strong class="text-zinc-900">Digital Marketing:</strong> Meta Business Suite &amp; Meta Ads, Google Business Profile, Social Media Management (Facebook, Instagram, TikTok, YouTube, LinkedIn)</p>
+            <p><strong class="text-zinc-900">E-commerce &amp; Web:</strong> Shopify, WordPress, WooCommerce, Blogger</p>
+            <p><strong class="text-zinc-900">Office Tools:</strong> Microsoft Word, Excel, PowerPoint</p>
+          </div>
+        </div>
+
+        <!-- Languages -->
+        <div>
+          <h2 class="text-xs font-bold tracking-widest uppercase text-zinc-900 border-b border-zinc-300 pb-1 mb-2">Languages</h2>
+          <p class="text-xs sm:text-sm text-zinc-700">English (Working Proficiency) | Malayalam (Native) | Hindi (Basic) | Russian (Basic)</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== LIGHTBOX MODAL (IMAGE, MP4, EMBED VIDEO) ==================== -->
+  <div id="image-modal" class="fixed inset-0 z-[110] hidden bg-black/95 flex flex-col items-center justify-center p-4 opacity-0 transition-opacity duration-300">
+    <button onclick="closeModal()" class="absolute top-6 right-6 md:top-8 md:right-8 text-white hover:text-zinc-400 transition-colors z-50 w-11 h-11 rounded-full bg-zinc-900/80 border border-zinc-800 flex items-center justify-center" aria-label="Close preview">
+      <i class="fa-solid fa-xmark text-2xl"></i>
+    </button>
+
+    <div class="max-w-5xl w-full flex flex-col items-center justify-center">
+      <img id="modal-image" src="" alt="Full preview" class="max-w-full max-h-[84vh] object-contain shadow-2xl scale-95 transition-transform duration-300 hidden rounded-sm" />
+      <video id="modal-video" src="" controls playsinline class="max-w-full max-h-[84vh] object-contain shadow-2xl scale-95 transition-transform duration-300 hidden rounded-sm bg-black"></video>
+      <div id="modal-embed-wrap" class="hidden w-full max-w-4xl aspect-video bg-black rounded-sm overflow-hidden shadow-2xl border border-zinc-800">
+        <iframe id="modal-iframe" src="" class="w-full h-full" frameborder="0" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      </div>
+      <p id="modal-caption" class="text-zinc-400 text-sm font-light tracking-wide mt-4 text-center hidden"></p>
+    </div>
+  </div>
+
+  <!-- ==================== CUSTOM CONFIRMATION DIALOG (NO alert/confirm) ==================== -->
+  <div id="confirm-modal" class="fixed inset-0 z-[120] hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-zinc-900 border border-zinc-800 rounded-md max-w-sm w-full p-6 shadow-2xl space-y-5">
+      <div>
+        <h4 id="confirm-title" class="text-lg text-white font-medium">Confirm Action</h4>
+        <p id="confirm-message" class="text-sm text-zinc-400 mt-1.5">Are you sure you want to continue?</p>
+      </div>
+      <div class="flex justify-end gap-3">
+        <button onclick="resolveConfirm(false)" class="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 text-zinc-200 text-xs tracking-widest uppercase rounded-sm transition-colors">
+          Cancel
+        </button>
+        <button onclick="resolveConfirm(true)" class="px-4 py-2 bg-red-600 hover:bg-red-500 text-white text-xs tracking-widest uppercase font-semibold rounded-sm transition-colors">
+          Delete
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-[130] hidden px-5 py-3 rounded-md border shadow-2xl text-sm font-medium flex items-center gap-3 transition-all">
+    <i id="toast-icon" class="fa-solid fa-circle-check"></i>
+    <span id="toast-text">Notification</span>
+  </div>
+
+  <!-- ==================== FLOATING WHATSAPP BUTTON ==================== -->
+  <a href="https://wa.me/919539796546" target="_blank" rel="noopener noreferrer" class="fixed bottom-6 right-6 md:bottom-10 md:right-10 bg-[#25D366] text-white w-14 h-14 rounded-full flex items-center justify-center text-3xl shadow-2xl hover:scale-110 transition-transform duration-300 z-40 group" aria-label="Chat on WhatsApp">
+    <i class="fa-brands fa-whatsapp"></i>
+    <span class="absolute right-16 bg-zinc-900 border border-zinc-800 text-white text-xs px-3 py-1.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
+      Chat on WhatsApp
+    </span>
+  </a>
+
+  <!-- ==================== MAIN APPLICATION & PERMANENT STORAGE MODULE ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInWithCustomToken, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      addDoc,
+      deleteDoc,
+      onSnapshot,
+      collection
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // Optional: If you host this file on GitHub Pages (anaskavungal.github.io),
+    // paste your free Firebase Web App config below for live multi-device cloud sync.
+    const CUSTOM_FIREBASE_CONFIG = null;
+
+    // =========================================================================
+    // 1. EXPERIENCE METADATA & PRELOADED REAL PORTFOLIO ASSETS
+    // =========================================================================
+    const PROJECT_META = {
+      frag: {
+        client: 'FRAG (Oman) • Aug 2026 – Nov 2026',
+        title: 'Brand Visuals, Campaigns & Meta Ads',
+        description: 'Produced luxury aroma & perfume brand photography, videography, graphic design, social media content, and Meta Ads creative campaigns across company brands.',
+        categories: ['images', 'posters', 'videos', 'reels']
+      },
+      slidex: {
+        client: 'SLIDEX MEDIA • 2019 – Present',
+        title: 'Commercial Studio & Diverse Photography',
+        description: 'Freelance creative studio delivering commercial product, portrait, food, and brand photography, videography, and promotional creatives.',
+        categories: ['portrait', 'food', 'product', 'images', 'posters', 'videos', 'reels']
+      },
+      ajc: {
+        client: 'AJC Jewel Manufacturers Ltd • 2 Years',
+        title: 'Jewelry Photography & Reels',
+        description: 'High-end jewelry photography, macro retouching, promotional posters, digital catalogs, and commercial videography.',
+        categories: ['images', 'videos', 'posters', 'reels']
+      },
+      tiptop: {
+        client: 'TipTop Furniture Pvt Ltd • 1 Year',
+        title: 'Furniture Photography & Catalogs',
+        description: 'Product photography, background cleanup, color correction, and e-commerce visual optimization for furniture catalogs.',
+        categories: ['images', 'videos', 'posters']
+      },
+      digital: {
+        client: 'Digital Marketing & Creative Campaigns',
+        title: 'Social Media Posters & Commercial Reels',
+        description: 'Creative posters, festival campaigns, Meta Ads creatives, and short-form reels optimized for Instagram, Facebook, TikTok, and online sales.',
+        categories: ['posters', 'reels', 'images', 'videos']
+      },
+      bts: {
+        client: 'Behind The Scenes',
+        title: 'On Location Shoots',
+        description: 'Raw studio setups and behind-the-scenes clips from commercial photography and videography productions.',
+        categories: ['videos']
+      }
+    };
+
+    const CATEGORY_LABELS = {
+      images: { label: 'Photos', icon: 'fa-image' },
+      posters: { label: 'Designs & Posters', icon: 'fa-palette' },
+      videos: { label: 'Videos', icon: 'fa-video' },
+      reels: { label: 'Commercial Reels', icon: 'fa-film' },
+      portrait: { label: 'Portrait', icon: 'fa-user' },
+      food: { label: 'Food', icon: 'fa-utensils' },
+      product: { label: 'Product', icon: 'fa-box' }
+    };
+
+    const DEFAULT_THUMBNAILS = {
+      frag: './Gemini_Generated_Image_40k17y40k17y40k1.jpg',
+      slidex: 'https://i.postimg.cc/ThvDCgL4/ee53ddddc8801eaa90470f5c25934df9.jpg',
+      ajc: 'https://i.postimg.cc/qqGf67QS/f1.jpg',
+      tiptop: 'https://i.postimg.cc/BZVW1gPz/254298211-1018353398953781-103732256308318300-n.jpg',
+      digital: 'https://i.postimg.cc/WbR6hnkR/cb88d7323b243657060c9bb4546f065d.jpg'
+    };
+
+    const FALLBACK_THUMBNAILS = {
+      frag: 'https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&q=80&w=1200',
+      slidex: 'https://placehold.co/900x700/18181b/71717a?text=Slidex+Media',
+      ajc: 'https://placehold.co/900x700/18181b/71717a?text=AJC+Jewel',
+      tiptop: 'https://placehold.co/900x700/18181b/71717a?text=TipTop+Furniture',
+      digital: 'https://placehold.co/1200x600/18181b/71717a?text=Digital+Marketing+%26+Design'
+    };
+
+    const DEFAULT_ASSETS = {
+      frag: {
+        images: [],
+        posters: [],
+        videos: [],
+        reels: []
+      },
+      ajc: {
+        images: [
+          'https://i.postimg.cc/qqGf67QS/f1.jpg',
+          'https://i.postimg.cc/pXFbHFG7/ertyu-(2).jpg',
+          'https://i.postimg.cc/RZWjRnK9/ertyu-(3).jpg',
+          'https://i.postimg.cc/fbX14n8P/vhj.jpg',
+          'https://i.postimg.cc/zBFMBwZB/rtyu.jpg',
+          'https://i.postimg.cc/9X1KHBYN/sertyu.jpg',
+          'https://i.postimg.cc/59zPQp17/234567890.jpg',
+          'https://i.postimg.cc/8PVZRWPB/4567890.jpg',
+          'https://i.postimg.cc/d1b4SZRK/ASDFGH.jpg',
+          'https://i.postimg.cc/3Rsnb0j8/asdrfyu.jpg',
+          'https://i.postimg.cc/50hnkQ5L/dddd.jpg',
+          'https://i.postimg.cc/kMSjRw95/dfg-(1).jpg',
+          'https://i.postimg.cc/yYzLm9Ym/edfghj.jpg',
+          'https://i.postimg.cc/RFkXbJ1t/ertyui-(1).jpg',
+          'https://i.postimg.cc/ZYNfvjZf/ertyui-(2).jpg',
+          'https://i.postimg.cc/DfGC45FX/eryui.jpg',
+          'https://i.postimg.cc/Zn6VkYj1/gfcbvhfgvj.jpg',
+          'https://i.postimg.cc/y6Rf3nBx/output-(2).jpg',
+          'https://i.postimg.cc/vBJ3Sx7t/rtyj.jpg',
+          'https://i.postimg.cc/Bb2MWZNm/rtyui-(1).jpg',
+          'https://i.postimg.cc/SRcD0QVd/sdfyu.jpg',
+          'https://i.postimg.cc/tTK2mndb/sdrtyui.jpg',
+          'https://i.postimg.cc/wxNWRFHR/SG.jpg',
+          'https://i.postimg.cc/hjkp3Q8c/t.jpg',
+          'https://i.postimg.cc/wMD0KxFV/ty-(1).jpg',
+          'https://i.postimg.cc/HnbBGW39/vjhhuihihf.jpg',
+          'https://i.postimg.cc/kMSjRw9S/we5rt6.jpg',
+          'https://i.postimg.cc/3rGL0974/wtvfgbu.jpg',
+          'https://i.postimg.cc/MTCdrf01/yu.jpg'
+        ],
+        videos: [
+          'https://res.cloudinary.com/drrmbsti4/video/upload/v1771639789/AQPiWWszBDUB-4KOiUPkxsOzBz-aAs32X_cf7oDnr2aGATV11Stsd4Wi4JZiEmtqPAot4dYDpiDGzRJZdJAdV4q790LETP6o4AHW3c0_oawpdh.mp4',
+          'https://res.cloudinary.com/drrmbsti4/video/upload/v1771716858/AQPY0Of3vfw7xLAPk2xIQqEj2r3yRRQOxx_NhA6UUWG-akP0-DouLaSItpZ04Z3uo1Qs5-MmUsZv1aX7-ySBGH-y7_ZPh0ZMrmItiwo_ovqzmd.mp4',
+          'https://res.cloudinary.com/drrmbsti4/video/upload/v1771716893/AQOmf38BPDo1Wks2L29i0cBlJjuXATH8It03BWOiQPP2Kz_AoFULVXO5k8lf4vpYS3aBChE7MzNbWR7xDrZ2asZQyKXYfu-zHsc9I5g_srehvs.mp4',
+          'https://res.cloudinary.com/drrmbsti4/video/upload/v1771716899/AQOM1ArZQrDnRAC-RFZR_-2WecRNcVYn8lFjhsuqsqOvR_9kapCpNBdekYcm_ejuRm4COUGa3OlLrWRgZ6CX2Rw2Q1aODiZUdSZm1d4_axpvte.mp4',
+          'https://res.cloudinary.com/drrmbsti4/video/upload/v1771716907/AQNEfvG31quMV9fD-iphjeoK5DxXjhEMZiF1YsjS-5DIZVKEPgmKRm1MEtfpmz4ApBliEmvI1GVHL-VWNTxAPt5icvlprkzNd5hsM1k_uw1xwb.mp4',
+          'https://res.cloudinary.com/drrmbsti4/video/upload/v1771716972/AQMFtqUpF4wf3cGaQhzfPl4k-Q849dqsTQR5NvIsr3s0P1_GNaQJk-_sKorCPL_fiZDKiR2c7ipQ2FG3J8FEtxEDQ_KsFZZYkcWhhR4_xbd3yy.mp4',
+          'https://res.cloudinary.com/drrmbsti4/video/upload/v1771716975/AQPzz7hSAUihw09r83lWFzC23x4XKn3du9IvjKhXyS5yE4un3Q0KnpxD6JwZehaPTpKuCRpU3YoSxC7_HRwbnqAA8RDCozBtKNiD9nc_bgxprs.mp4',
+          'https://res.cloudinary.com/drrmbsti4/video/upload/v1771716993/AQPVIvPJwLaKP67XXQrcB8GcdFtqJUSvapYI6g_0da4tdJEv78e6RdfGVgzvfZzL-ym1N_A0lgucT5c30xnjaV93ec88y3mDhEWmGz8_mgnnsu.mp4',
+          'https://res.cloudinary.com/drrmbsti4/video/upload/v1771717020/AQOkmUqqFcyokgIeEyVx4mcvL7QAH-OU9WXMBupyrKGY9jMuVn5i1h1K0r7IKF4FXd7dpXs5Oeckyp50k13Ia1QRpCJehpBww_K6M-I_sew0u3.mp4',
+          'https://res.cloudinary.com/drrmbsti4/video/upload/v1771717039/AQOAeZxHjo6XvRHKikKXxq6KoqMcNJKvZU-OZZOfdEF13HcPKPGI329OJ3N_skbbpvGrDIE98IP95DMpNaunMN1AVBRPfKN15Rd-ULc_dd4z05.mp4',
+          'https://res.cloudinary.com/drrmbsti4/video/upload/v1771717070/AQNknM-4vwWiYV53z9gt0EN9IbyHrW1XEclTExFy6YZeCulPC82QKgbO7OcfnOrJ9RrLxvPV0O54mkE3OQo_2gjPKN1zjFpfDdmPgcQ_ubgj2j.mp4'
+        ]
+      },
+      tiptop: {
+        images: [
+          'https://i.postimg.cc/BZVW1gPz/254298211-1018353398953781-103732256308318300-n.jpg',
+          'https://i.postimg.cc/Qx92gTpD/270994798-267128128737645-1362378663321436077-n.jpg',
+          'https://i.postimg.cc/qv2WSHbF/270194527-2106831769467522-3051928086805870302-n.jpg',
+          'https://i.postimg.cc/h4XTd403/254937044-129309189467255-486141595574275163-n.jpg',
+          'https://i.postimg.cc/ZYWpdYL7/255368482-441725687547511-8702879121595681467-n.jpg',
+          'https://i.postimg.cc/QNF1TNq6/257761814-745752326349834-2509770111884351161-n.jpg',
+          'https://i.postimg.cc/3rkmvrZf/258047714-293690765999554-872189295504826597-n.jpg',
+          'https://i.postimg.cc/MZnVQZYN/258562663-262217492550093-7182418235941514844-n.jpg',
+          'https://i.postimg.cc/8k7M6kHD/270100841-308422437855285-7425400526347913181-n.jpg',
+          'https://i.postimg.cc/jqDP7qhB/270288095-2800028813630795-8076256138361545442-n.jpg',
+          'https://i.postimg.cc/BZRDcWhz/270848758-606287390638257-6911552945541097179-n.jpg',
+          'https://i.postimg.cc/59DvqcPT/272995340-947238606185456-2722929980441340430-n-webp.jpg',
+          'https://i.postimg.cc/RCWKHCRr/275010219-379912983966636-6103076903156023871-n-webp.jpg',
+          'https://i.postimg.cc/8kxWB8y3/275043747-638478543919502-2271703971247061311-n-webp.jpg',
+          'https://i.postimg.cc/T2Bmq8kB/275059653-160281133008336-5132658684116326102-n-webp.jpg',
+          'https://i.postimg.cc/y6DcZ6Tw/277784937-335300461997114-3690557235370417910-n-webp.jpg',
+          'https://i.postimg.cc/bYZktYTj/277793264-126437049976899-2529410192884700822-n-webp.jpg',
+          'https://i.postimg.cc/h4XTd4rB/277822124-554441099209139-5912826934264294473-n-webp.jpg',
+          'https://i.postimg.cc/sfM7hfcz/277839665-3218927681704035-5665602329179670001-n-webp.jpg',
+          'https://i.postimg.cc/mZKMNxXx/277855674-2077554789092711-7534724791643954957-n-webp.jpg',
+          'https://i.postimg.cc/T2Bmq87v/277889461-645119183255694-4270987063452692805-n-webp.jpg',
+          'https://i.postimg.cc/MZgRbkP2/277906670-388937093074897-1309744745803215201-n-webp.jpg'
+        ]
+      },
+      slidex: {
+        portrait: [
+          'https://i.postimg.cc/c4mgHsS4/kipr%C3%B3b%C3%A1lva_a_p%C3%B3zt_a_n_a_s_k_mr_muhammed.jpg',
+          'https://i.postimg.cc/pXZhT2Hd/kipr%C3%B3b%C3%A1lva_a_p%C3%B3zt_a_n_a_s_k_mr_muhammed_(1).jpg',
+          'https://i.postimg.cc/tJymmZWf/asdfgh_jpg_(1).jpg',
+          'https://i.postimg.cc/Hxbh248H/df_jpg.jpg',
+          'https://i.postimg.cc/KjFsskBC/wertgh_jpg_(1).jpg'
+        ],
+        food: [
+          'https://i.postimg.cc/wBMV8L2s/271515902_975769703336594_177206990395927562_n.jpg',
+          'https://i.postimg.cc/R0hR5KdK/sdfgh.jpg',
+          'https://i.postimg.cc/CK5NTk7j/583044857_18074895589979872_6725072307311297485_n.webp',
+          'https://i.postimg.cc/g0jDF8sZ/IMG_20260202_133852.jpg',
+          'https://i.postimg.cc/CxmNQmG4/sdf.jpg',
+          'https://i.postimg.cc/R0hR5Kd1/566143526_18091974901659935_7217890804708029261_n.webp',
+          'https://i.postimg.cc/YS03KYRF/asdfghj.jpg',
+          'https://i.postimg.cc/Dz0gkL64/ghjk.jpg'
+        ],
+        product: [
+          'https://i.postimg.cc/RZDxFNC3/34.jpg',
+          'https://i.postimg.cc/NjzvM5Gh/3r.jpg',
+          'https://i.postimg.cc/pL6MTpV2/qwe.jpg',
+          'https://i.postimg.cc/CxQp1zML/wdf.jpg',
+          'https://i.postimg.cc/7ZWr6fPP/wedf.jpg',
+          'https://i.postimg.cc/0yB1QbkL/wer.jpg',
+          'https://i.postimg.cc/RZ82myGq/273927002_338383418190832_5197358066594995062_n_webp.jpg',
+          'https://i.postimg.cc/8z5VNhGp/wert.jpg',
+          'https://i.postimg.cc/XYhtWmxp/273017071_330338298975605_8342066002188812861_n_webp.jpg',
+          'https://i.postimg.cc/W1Hc3hpc/y.jpg',
+          'https://i.postimg.cc/BnVf6XZb/zxc.jpg'
+        ]
+      },
+      digital: {
+        reels: [
+          'https://res.cloudinary.com/drrmbsti4/video/upload/v1771724665/AQPsACme2tgnds2WYbUnSqYi8JXn-gSauvB3VTNGPUQpHzv5qRwCMGiUISF1vxSIKIhprPTwE_zhlABv_4MhGGvGHVsabsZ-ois_1_gsqalv.mp4',
+          'https://res.cloudinary.com/drrmbsti4/video/upload/v1771724648/AQM8KWhjCeyY9AA-j9B5cMoz7IYce21WZ9QE838OvO1-6fi6hWKl_4gDmGMw3eN2Zn7F5sUjsntc8cvlkEPPiHLmIu9IoMPAQ6vHyBg_zppdnr.mp4',
+          'https://res.cloudinary.com/drrmbsti4/video/upload/v1771724652/AQM0yikwmzGjLfh0ycbqckjVFxamef_jaa6KzMrDUHPVfMwRpCmQVgcfjPoDWYmhxhPPca4GkkwuqvOD-IBI4Uu0LnP3MRxUU7Jghv8_vxaofa.mp4',
+          'https://res.cloudinary.com/drrmbsti4/video/upload/v1771724659/AQNJu8gATO4Vg0-c6M3wQ9egr2jA-_v8bV_jAW8OPImiAYYBN-Miy9kH5ihvqwHHuholgNV2wnSo-D03CQQb-nHcpndQ8biDpZIHcu0_qksmww.mp4',
+          'https://res.cloudinary.com/drrmbsti4/video/upload/v1771726316/asdfgh_ka1m5f.mp4'
+        ],
+        posters: [
+          'https://i.postimg.cc/vTKKV6f6/werty.jpg',
+          'https://i.postimg.cc/kGGZGy6N/Untitled_1(1).jpg',
+          'https://i.postimg.cc/2yyJyxbv/Untitled_1.jpg',
+          'https://i.postimg.cc/GpPyJzgn/558274797fc7c19651d97f2914ee37a2-59y-Basc5Y-transformed.jpg',
+          'https://i.postimg.cc/JnPHS0W4/ajc-onam.jpg',
+          'https://i.postimg.cc/FR9JPcwv/ajc-ramadan.jpg',
+          'https://i.postimg.cc/fLw0HX1J/dfgyhuiop.jpg',
+          'https://i.postimg.cc/0Q8JtmF4/eid-mubarak.jpg',
+          'https://i.postimg.cc/rm8thW33/eid-mubarak.jpg',
+          'https://i.postimg.cc/B6q1hDRZ/Firefly-20240615115732.jpg',
+          'https://i.postimg.cc/gJY6MR1k/happy-vishu.jpg',
+          'https://i.postimg.cc/B6q1hDR9/happy-vishu-4.jpg',
+          'https://i.postimg.cc/nzHQd7Np/jdbvjbdj.jpg',
+          'https://i.postimg.cc/k4ntj8LJ/jewellery-valentine.jpg',
+          'https://i.postimg.cc/qRkCmnWN/NEW-YEAR-2023-b.jpg',
+          'https://i.postimg.cc/DZ2bCsRW/republic-day.jpg',
+          'https://i.postimg.cc/ZRVvXnhq/sdfghjkl.jpg',
+          'https://i.postimg.cc/bv0tHLVj/t1.jpg'
+        ]
+      },
+      bts: {
+        videos: [
+          { title: 'On Location Shoot 1', src: 'https://res.cloudinary.com/drrmbsti4/video/upload/v1771802611/VID20211007134027_bkxjxn.mp4' },
+          { title: 'On Location Shoot 2', src: 'https://res.cloudinary.com/drrmbsti4/video/upload/v1771802611/VID20211123121401_n9dv0v.mp4' },
+          { title: 'Behind The Scenes', src: 'https://res.cloudinary.com/drrmbsti4/video/upload/v1771802610/StorySaver.net-slidex_media-Video-1771800162292_xkx1ap.mp4' },
+          { title: 'Location Shoot 3', src: 'https://res.cloudinary.com/drrmbsti4/video/upload/v1771803545/VID20230406120213_vyzy58.mp4' },
+          { title: 'Location Shoot 4', src: 'https://res.cloudinary.com/drrmbsti4/video/upload/v1771803543/VID20230406120311_jfpef4.mp4' },
+          { title: 'Location Shoot 5', src: 'https://res.cloudinary.com/drrmbsti4/video/upload/v1771802610/StorySaver.net-slidex_media-Video-1771800095273_k2ahkp.mp4' }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 2. INDEXEDDB LOCAL FALLBACK (ENSURES UPLOADS SURVIVE REFRESH EVEN OFFLINE)
+    // =========================================================================
+    const IDB_NAME = 'AnasKPortfolioStore';
+    const IDB_STORE = 'kv';
+
+    function openLocalDB() {
+      return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error('IndexedDB unavailable'));
+          return;
+        }
+        const req = indexedDB.open(IDB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const idb = req.result;
+          if (!idb.objectStoreNames.contains(IDB_STORE)) {
+            idb.createObjectStore(IDB_STORE);
+          }
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+
+    async function idbGet(key) {
+      try {
+        const idb = await openLocalDB();
+        return await new Promise((resolve) => {
+          const tx = idb.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get(key);
+          req.onsuccess = () => resolve(req.result ?? null);
+          req.onerror = () => resolve(null);
+        });
+      } catch {
+        return null;
+      }
+    }
+
+    async function idbSet(key, value) {
+      try {
+        const idb = await openLocalDB();
+        return await new Promise((resolve) => {
+          const tx = idb.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(value, key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        });
+      } catch {
+        return false;
+      }
+    }
+
+    // =========================================================================
+    // 3. APPLICATION STATE & FIREBASE PERMANENT CLOUD BACKEND
+    // =========================================================================
+    let db = null;
+    let auth = null;
+    let currentUser = null;
+    let cloudReady = false;
+    let cloudInitPromise = null;
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'anas-k-portfolio-app';
+
+    let cloudItems = [];
+    let hiddenDefaultKeys = new Set();
+    let customThumbnails = {};
+
+    let isAdminLoggedIn = false;
+    let isMenuOpen = false;
+    let currentGalleryProject = null;
+    let currentGalleryFilter = 'all';
+    let adminGridMode = 'all';
+    let stagedCompressedImage = '';
+    let pendingConfirmResolve = null;
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 50) {
+        navbar.classList.add('bg-zinc-950/90', 'backdrop-blur-md', 'border-b', 'border-zinc-900', 'py-4');
+        navbar.classList.remove('bg-transparent', 'py-6');
+      } else {
+        navbar.classList.remove('bg-zinc-950/90', 'backdrop-blur-md', 'border-b', 'border-zinc-900', 'py-4');
+        navbar.classList.add('bg-transparent', 'py-6');
+      }
+    });
+
+    function resolveFirebaseConfig() {
+      if (typeof __firebase_config !== 'undefined' && __firebase_config) {
+        return typeof __firebase_config === 'string'
+          ? JSON.parse(__firebase_config)
+          : __firebase_config;
+      }
+      if (CUSTOM_FIREBASE_CONFIG && CUSTOM_FIREBASE_CONFIG.apiKey) {
+        return CUSTOM_FIREBASE_CONFIG;
+      }
+      return null;
+    }
+
+    async function loadLocalFallback() {
+      const savedItems = await idbGet('portfolio_items');
+      const savedHidden = await idbGet('deleted_defaults');
+      const savedThumbs = await idbGet('section_thumbnails');
+      if (Array.isArray(savedItems) && savedItems.length > 0 && cloudItems.length === 0) {
+        cloudItems = savedItems;
+      }
+      if (Array.isArray(savedHidden) && hiddenDefaultKeys.size === 0) {
+        hiddenDefaultKeys = new Set(savedHidden);
+      }
+      if (savedThumbs && typeof savedThumbs === 'object' && Object.keys(customThumbnails).length === 0) {
+        customThumbnails = savedThumbs;
+      }
+      refreshAllDynamicUI();
+    }
+
+    async function persistLocalBackup() {
+      await idbSet('portfolio_items', cloudItems);
+      await idbSet('deleted_defaults', Array.from(hiddenDefaultKeys));
+      await idbSet('section_thumbnails', customThumbnails);
+    }
+
+    async function initCloudBackend() {
+      await loadLocalFallback();
+      setCloudIndicator('saving', 'Connecting...');
+
+      try {
+        const firebaseConfig = resolveFirebaseConfig();
+        if (!firebaseConfig) {
+          cloudReady = false;
+          setCloudIndicator('local', 'Local Storage Active');
+          document.getElementById('admin-cloud-warning')?.classList.remove('hidden');
+          return false;
+        }
+
+        const app = initializeApp(firebaseConfig);
+        auth = getAuth(app);
+        db = getFirestore(app);
+
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+          try {
+            const cred = await signInWithCustomToken(auth, __initial_auth_token);
+            currentUser = cred.user;
+          } catch (tokenErr) {
+            console.warn('Custom token failed, using anonymous auth:', tokenErr);
+            const cred = await signInAnonymously(auth);
+            currentUser = cred.user;
+          }
+        } else {
+          const cred = await signInAnonymously(auth);
+          currentUser = cred.user;
+        }
+
+        onAuthStateChanged(auth, (user) => {
+          if (user) currentUser = user;
+        });
+
+        cloudReady = true;
+        setCloudIndicator('online', 'Permanent Cloud Live');
+        document.getElementById('admin-cloud-warning')?.classList.add('hidden');
+
+        const itemsCol = collection(db, 'artifacts', appId, 'public', 'data', 'portfolio_items');
+        onSnapshot(
+          itemsCol,
+          (snap) => {
+            const loaded = [];
+            snap.forEach((docSnap) => {
+              loaded.push({ id: docSnap.id, isCloud: true, ...docSnap.data() });
+            });
+            loaded.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            cloudItems = loaded;
+            persistLocalBackup();
+            refreshAllDynamicUI();
+          },
+          (err) => {
+            console.error('Portfolio items sync error:', err);
+            setCloudIndicator('local', 'Local Storage Active');
+          }
+        );
+
+        const deletedDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'portfolio_meta', 'deleted_defaults');
+        onSnapshot(
+          deletedDocRef,
+          (docSnap) => {
+            if (docSnap.exists() && Array.isArray(docSnap.data().keys)) {
+              hiddenDefaultKeys = new Set(docSnap.data().keys);
+              persistLocalBackup();
+            }
+            refreshAllDynamicUI();
+          },
+          (err) => {
+            console.error('Meta sync error:', err);
+          }
+        );
+
+        const thumbsDocRef = doc(db, 'artifacts', appId, 'public', 'data', 'portfolio_meta', 'section_thumbnails');
+        onSnapshot(
+          thumbsDocRef,
+          (docSnap) => {
+            if (docSnap.exists() && docSnap.data().thumbnails) {
+              customThumbnails = docSnap.data().thumbnails || {};
+              persistLocalBackup();
+            }
+            refreshAllDynamicUI();
+          },
+          (err) => {
+            console.error('Thumbnails sync error:', err);
+          }
+        );
+
+        return true;
+      } catch (e) {
+        console.error('Cloud init failed, using IndexedDB persistence:', e);
+        cloudReady = false;
+        setCloudIndicator('local', 'Local Storage Active');
+        document.getElementById('admin-cloud-warning')?.classList.remove('hidden');
+        return false;
+      }
+    }
+
+    async function ensureCloudReady() {
+      if (cloudReady && db && currentUser) return true;
+      if (cloudInitPromise) {
+        await cloudInitPromise;
+      } else {
+        cloudInitPromise = initCloudBackend();
+        await cloudInitPromise;
+      }
+      return Boolean(cloudReady && db && currentUser);
+    }
+
+    function setCloudIndicator(state, text) {
+      const dot = document.getElementById('cloud-dot');
+      const label = document.getElementById('cloud-label');
+      const adminDot = document.getElementById('admin-cloud-dot');
+      const adminText = document.getElementById('admin-cloud-text');
+
+      const dotColor =
+        state === 'online' ? 'bg-green-500'
+        : state === 'local' ? 'bg-sky-400'
+        : state === 'saving' ? 'bg-amber-400 animate-pulse'
+        : 'bg-red-500';
+
+      if (dot) dot.className = 'w-1.5 h-1.5 rounded-full ' + dotColor;
+      if (label) label.textContent = text;
+      if (adminDot) adminDot.className = 'w-2 h-2 rounded-full ' + dotColor;
+      if (adminText) adminText.textContent = text;
+    }
+
+    // =========================================================================
+    // 4. DATA HELPERS (HTML ESCAPING, VIDEO PARSING, MERGED PORTFOLIO ITEMS)
+    // =========================================================================
+    function escapeHtml(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function parseVideoSource(url) {
+      if (!url || typeof url !== 'string') {
+        return { kind: 'image', url: '', thumb: '' };
+      }
+      const trimmed = url.trim();
+      if (trimmed.startsWith('data:image/')) {
+        return { kind: 'image', url: trimmed, thumb: trimmed };
+      }
+      if (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(trimmed) || trimmed.includes('/video/upload/')) {
+        return { kind: 'mp4', url: trimmed, thumb: '' };
+      }
+
+      // YouTube (watch, shorts, youtu.be, embed)
+      const ytMatch = trimmed.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (ytMatch) {
+        const id = ytMatch[1];
+        return {
+          kind: 'embed',
+          url: `https://www.youtube.com/embed/${id}?autoplay=1&rel=0`,
+          thumb: `https://img.youtube.com/vi/${id}/hqdefault.jpg`
+        };
+      }
+
+      // Vimeo
+      const vimeoMatch = trimmed.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+      if (vimeoMatch) {
+        return {
+          kind: 'embed',
+          url: `https://player.vimeo.com/video/${vimeoMatch[1]}?autoplay=1`,
+          thumb: ''
+        };
+      }
+
+      // Google Drive
+      const driveMatch = trimmed.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([a-zA-Z0-9_-]+)/);
+      if (driveMatch) {
+        const id = driveMatch[1];
+        return {
+          kind: 'embed',
+          url: `https://drive.google.com/file/d/${id}/preview`,
+          thumb: `https://drive.google.com/thumbnail?id=${id}&sz=w800`
+        };
+      }
+
+      // Instagram Reels / Posts
+      const igMatch = trimmed.match(/instagram\.com\/(?:reel|p)\/([a-zA-Z0-9_-]+)/);
+      if (igMatch) {
+        return {
+          kind: 'embed',
+          url: `https://www.instagram.com/p/${igMatch[1]}/embed`,
+          thumb: ''
+        };
+      }
+
+      return { kind: 'image', url: trimmed, thumb: trimmed };
+    }
+
+    function getItemsForProject(projectKey) {
+      const results = [];
+
+      // 1. User-uploaded cloud/local items first
+      cloudItems.forEach((item) => {
+        if (item.projectKey === projectKey) {
+          results.push(item);
+        }
+      });
+
+      // 2. Preloaded default assets (excluding any deleted by admin)
+      const defaults = DEFAULT_ASSETS[projectKey];
+      if (defaults) {
+        Object.entries(defaults).forEach(([category, list]) => {
+          if (!Array.isArray(list)) return;
+          list.forEach((entry, idx) => {
+            const src = typeof entry === 'string' ? entry : entry.src;
+            const title = typeof entry === 'string' ? '' : (entry.title || '');
+            const defaultId = `def_${projectKey}_${category}_${idx}`;
+            if (!hiddenDefaultKeys.has(defaultId)) {
+              results.push({
+                id: defaultId,
+                projectKey,
+                category,
+                title,
+                src,
+                isCloud: false
+              });
+            }
+          });
+        });
+      }
+
+      return results;
+    }
+
+    // =========================================================================
+    // 5. UI REFRESHERS (HOME COUNTS, THUMBNAILS, BTS GRID, GALLERY, ADMIN GRID)
+    // =========================================================================
+    function applyThumbToImg(imgEl, key) {
+      if (!imgEl || !DEFAULT_THUMBNAILS[key]) return;
+      const desired = customThumbnails[key] || DEFAULT_THUMBNAILS[key];
+      const fallback = FALLBACK_THUMBNAILS[key];
+      if (imgEl.dataset.appliedSrc === desired) return;
+      imgEl.dataset.appliedSrc = desired;
+      imgEl.onerror = () => {
+        imgEl.onerror = null;
+        imgEl.src = fallback;
+      };
+      imgEl.src = desired;
+    }
+
+    function refreshAllDynamicUI() {
+      ['frag', 'slidex', 'ajc', 'tiptop', 'digital'].forEach((key) => {
+        const el = document.getElementById(`count-${key}`);
+        if (el) {
+          const total = getItemsForProject(key).length;
+          el.textContent = total === 1 ? '1 Work' : `${total} Works`;
+        }
+        applyThumbToImg(document.getElementById(`thumb-${key}`), key);
+      });
+
+      renderBtsGrid();
+
+      if (currentGalleryProject && !document.getElementById('gallery-view').classList.contains('hidden')) {
+        renderGalleryView(currentGalleryProject);
+      }
+
+      if (isAdminLoggedIn && !document.getElementById('admin-view').classList.contains('hidden')) {
+        renderAdminThumbnailManager();
+        renderAdminGrid();
+      }
+    }
+
+    function renderBtsGrid() {
+      const grid = document.getElementById('bts-grid');
+      if (!grid) return;
+
+      const items = getItemsForProject('bts');
+      grid.innerHTML = '';
+
+      if (items.length === 0) {
+        grid.innerHTML = '<p class="text-zinc-500 col-span-full text-sm">No Behind The Scenes videos yet.</p>';
+        return;
+      }
+
+      items.forEach((item, index) => {
+        const parsed = parseVideoSource(item.src);
+        const card = document.createElement('div');
+        card.className = 'relative group overflow-hidden bg-zinc-900 aspect-video rounded-sm cursor-pointer border border-zinc-800';
+        card.onclick = () => openModal(item.src, parsed.kind === 'image' ? 'mp4' : parsed.kind, item.title);
+
+        const caption = escapeHtml(item.title || `On Location Shoot ${index + 1}`);
+
+        if (parsed.kind === 'mp4') {
+          card.innerHTML = `
+            <video src="${escapeHtml(item.src)}" class="w-full h-full object-cover opacity-65 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" muted loop playsinline onmouseover="this.play()" onmouseout="this.pause()"></video>
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent opacity-80 pointer-events-none"></div>
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div class="w-14 h-14 bg-black/60 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform backdrop-blur-sm border border-zinc-700/60">
+                <i class="fa-solid fa-play text-white text-xl ml-1"></i>
+              </div>
+            </div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <h4 class="text-white text-sm md:text-base font-light tracking-wide drop-shadow-md truncate">${caption}</h4>
+            </div>
+          `;
+        } else {
+          const thumbHtml = parsed.thumb
+            ? `<img src="${escapeHtml(parsed.thumb)}" alt="${caption}" class="w-full h-full object-cover opacity-65 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" />`
+            : `<div class="w-full h-full bg-zinc-900 flex items-center justify-center text-zinc-600"><i class="fa-solid fa-clapperboard text-4xl"></i></div>`;
+          card.innerHTML = `
+            ${thumbHtml}
+            <div class="absolute inset-0 bg-gradient-to-t from-zinc-950 via-transparent to-transparent opacity-80 pointer-events-none"></div>
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div class="w-14 h-14 bg-black/60 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform backdrop-blur-sm border border-zinc-700/60">
+                <i class="fa-solid fa-play text-white text-xl ml-1"></i>
+              </div>
+            </div>
+            <div class="absolute bottom-4 left-4 right-4">
+              <h4 class="text-white text-sm md:text-base font-light tracking-wide drop-shadow-md truncate">${caption}</h4>
+            </div>
+          `;
+        }
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 6. VIEW NAVIGATION (HOME, GALLERY, ADMIN, CV)
+    // =========================================================================
+    const homeView = document.getElementById('home-view');
+    const galleryView = document.getElementById('gallery-view');
+    const adminView = document.getElementById('admin-view');
+
+    window.showHome = function () {
+      galleryView.classList.add('hidden');
+      adminView.classList.add('hidden');
+      homeView.classList.remove('hidden');
+    };
+
+    window.toggleMenu = function () {
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIcon = document.getElementById('menu-icon');
+      isMenuOpen = !isMenuOpen;
+      if (isMenuOpen) {
+        mobileMenu.classList.remove('hidden');
+        mobileMenu.classList.add('flex');
+        menuIcon.classList.replace('fa-bars', 'fa-xmark');
+      } else {
+        mobileMenu.classList.add('hidden');
+        mobileMenu.classList.remove('flex');
+        menuIcon.classList.replace('fa-xmark', 'fa-bars');
+      }
+    };
+
+    window.openGallery = function (projectKey) {
+      if (!PROJECT_META[projectKey]) return;
+      currentGalleryProject = projectKey;
+      currentGalleryFilter = 'all';
+
+      homeView.classList.add('hidden');
+      adminView.classList.add('hidden');
+      galleryView.classList.remove('hidden');
+
+      renderGalleryView(projectKey);
+      window.scrollTo(0, 0);
+    };
+
+    window.closeGallery = function () {
+      galleryView.classList.add('hidden');
+      homeView.classList.remove('hidden');
+      window.scrollTo(0, 0);
+    };
+
+    function renderGalleryView(projectKey) {
+      const meta = PROJECT_META[projectKey];
+      const items = getItemsForProject(projectKey);
+
+      document.getElementById('gallery-client').textContent = meta.client;
+      document.getElementById('gallery-title').textContent = meta.title;
+      document.getElementById('gallery-desc').textContent = meta.description;
+      document.getElementById('gallery-count-pill').textContent = `${items.length} ${items.length === 1 ? 'Work' : 'Works'}`;
+
+      // Build available category tabs
+      const folderBar = document.getElementById('gallery-folders');
+      folderBar.innerHTML = '';
+
+      const activeCategories = Array.from(new Set(items.map((i) => i.category)));
+      const tabs = [{ key: 'all', label: 'All', icon: 'fa-border-all' }];
+      activeCategories.forEach((cat) => {
+        const info = CATEGORY_LABELS[cat] || { label: cat, icon: 'fa-folder' };
+        tabs.push({ key: cat, label: info.label, icon: info.icon });
+      });
+
+      if (currentGalleryFilter !== 'all' && !activeCategories.includes(currentGalleryFilter)) {
+        currentGalleryFilter = 'all';
+      }
+
+      tabs.forEach((tab) => {
+        const isActive = tab.key === currentGalleryFilter;
+        const btn = document.createElement('button');
+        btn.className = `pb-2 px-2 text-sm tracking-widest uppercase transition-all flex items-center whitespace-nowrap border-b-2 ${
+          isActive
+            ? 'text-white border-white'
+            : 'text-zinc-500 border-transparent hover:text-white'
+        }`;
+        btn.innerHTML = `<i class="fa-solid ${tab.icon} mr-2 text-xs"></i> ${escapeHtml(tab.label)}`;
+        btn.onclick = () => {
+          currentGalleryFilter = tab.key;
+          renderGalleryView(projectKey);
+        };
+        folderBar.appendChild(btn);
+      });
+
+      const grid = document.getElementById('gallery-grid');
+      grid.innerHTML = '';
+
+      const filtered = currentGalleryFilter === 'all'
+        ? items
+        : items.filter((item) => item.category === currentGalleryFilter);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-20 text-center border border-dashed border-zinc-800 rounded-sm bg-zinc-900/20">
+            <i class="fa-regular fa-images text-4xl text-zinc-700 mb-4"></i>
+            <p class="text-zinc-400 text-lg font-light">Portfolio showcase coming soon.</p>
+            <p class="text-zinc-600 text-sm mt-1">Works uploaded via the Admin Dashboard will appear here automatically.</p>
+          </div>
+        `;
+        return;
+      }
+
+      const fallbackImg = "this.onerror=null; this.src='https://placehold.co/600x600/18181b/71717a?text=Preview+Unavailable';";
+
+      filtered.forEach((item) => {
+        const catInfo = CATEGORY_LABELS[item.category] || { label: item.category, icon: 'fa-folder' };
+        const parsed = parseVideoSource(item.src);
+        const isVideoCategory = item.category === 'videos' || item.category === 'reels';
+        const effectiveKind = parsed.kind !== 'image' ? parsed.kind : (isVideoCategory ? 'mp4' : 'image');
+
+        const card = document.createElement('div');
+        card.className = 'relative group overflow-hidden bg-zinc-900 aspect-square rounded-sm cursor-pointer border border-zinc-800';
+        card.onclick = () => openModal(item.src, effectiveKind, item.title);
+
+        let mediaMarkup = '';
+        if (effectiveKind === 'mp4') {
+          mediaMarkup = `
+            <video src="${escapeHtml(item.src)}" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500" autoplay loop muted playsinline></video>
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div class="w-12 h-12 rounded-full bg-black/55 border border-white/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-play text-white text-sm ml-0.5"></i>
+              </div>
+            </div>
+          `;
+        } else if (effectiveKind === 'embed') {
+          mediaMarkup = `
+            ${parsed.thumb
+              ? `<img src="${escapeHtml(parsed.thumb)}" onerror="${fallbackImg}" class="w-full h-full object-cover opacity-80 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500" />`
+              : `<div class="w-full h-full bg-zinc-900 flex flex-col items-center justify-center text-zinc-500"><i class="fa-solid fa-film text-4xl mb-2"></i><span class="text-xs uppercase tracking-widest">Video Link</span></div>`
+            }
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div class="w-12 h-12 rounded-full bg-black/65 border border-white/20 flex items-center justify-center group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-play text-white text-sm ml-0.5"></i>
+              </div>
+            </div>
+          `;
+        } else {
+          mediaMarkup = `
+            <img src="${escapeHtml(item.src)}" onerror="${fallbackImg}" alt="${escapeHtml(item.title || meta.title)}" class="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-500" />
+          `;
+        }
+
+        const titleBar = item.title
+          ? `<div class="absolute inset-x-0 bottom-0 p-3 bg-gradient-to-t from-black/90 via-black/50 to-transparent">
+               <p class="text-xs text-white font-light truncate">${escapeHtml(item.title)}</p>
+             </div>`
+          : '';
+
+        card.innerHTML = `
+          ${mediaMarkup}
+          <div class="absolute top-3 right-3 bg-zinc-100/95 text-black text-[10px] font-bold px-2 py-1 rounded-sm uppercase tracking-widest shadow">
+            <i class="fa-solid ${catInfo.icon} mr-1"></i> ${escapeHtml(catInfo.label)}
+          </div>
+          ${titleBar}
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    // =========================================================================
+    // 7. ADMIN PANEL LOGIC (LOGIN, UPLOAD, COMPRESSION, DELETE)
+    // =========================================================================
+    window.openAdmin = function () {
+      homeView.classList.add('hidden');
+      galleryView.classList.add('hidden');
+      adminView.classList.remove('hidden');
+
+      if (isAdminLoggedIn) {
+        document.getElementById('admin-login-section').classList.add('hidden');
+        document.getElementById('admin-dashboard-section').classList.remove('hidden');
+        loadAdminCategories();
+      } else {
+        document.getElementById('admin-login-section').classList.remove('hidden');
+        document.getElementById('admin-dashboard-section').classList.add('hidden');
+        document.getElementById('login-userid').value = '';
+        document.getElementById('login-password').value = '';
+        document.getElementById('login-error').classList.add('hidden');
+      }
+      window.scrollTo(0, 0);
+    };
+
+    window.closeAdmin = function () {
+      adminView.classList.add('hidden');
+      homeView.classList.remove('hidden');
+      window.scrollTo(0, 0);
+    };
+
+    window.verifyAdminLogin = function (event) {
+      if (event) event.preventDefault();
+      const userId = document.getElementById('login-userid').value.trim();
+      const pass = document.getElementById('login-password').value;
+      const errorMsg = document.getElementById('login-error');
+
+      if (userId === '9539796546' && pass === 'Anaskmon2@') {
+        isAdminLoggedIn = true;
+        errorMsg.classList.add('hidden');
+        document.getElementById('admin-login-section').classList.add('hidden');
+        document.getElementById('admin-dashboard-section').classList.remove('hidden');
+        loadAdminCategories();
+        showToast('Welcome back, Anas!', 'success');
+      } else {
+        errorMsg.classList.remove('hidden');
+      }
+    };
+
+    window.loadAdminCategories = function () {
+      const projectKey = document.getElementById('admin-project').value;
+      const categorySelect = document.getElementById('admin-category');
+      const cats = PROJECT_META[projectKey]?.categories || ['images', 'posters', 'videos'];
+
+      categorySelect.innerHTML = '';
+      cats.forEach((cat) => {
+        const info = CATEGORY_LABELS[cat] || { label: cat };
+        const opt = document.createElement('option');
+        opt.value = cat;
+        opt.textContent = info.label;
+        categorySelect.appendChild(opt);
+      });
+
+      renderAdminThumbnailManager();
+      onAdminCategoryChange();
+    };
+
+    function renderAdminThumbnailManager() {
+      const projectKey = document.getElementById('admin-project').value;
+      const box = document.getElementById('admin-thumb-manager');
+      if (!box) return;
+
+      if (!DEFAULT_THUMBNAILS[projectKey]) {
+        box.classList.add('hidden');
+        return;
+      }
+
+      box.classList.remove('hidden');
+      const nameEl = document.getElementById('admin-thumb-section-name');
+      if (nameEl) nameEl.textContent = PROJECT_META[projectKey]?.client || projectKey;
+
+      const previewImg = document.getElementById('admin-thumb-preview');
+      if (previewImg) {
+        previewImg.dataset.appliedSrc = '';
+        applyThumbToImg(previewImg, projectKey);
+      }
+    }
+
+    async function persistSectionThumbnails() {
+      await persistLocalBackup();
+      refreshAllDynamicUI();
+
+      setCloudIndicator('saving', 'Saving Thumbnail...');
+      try {
+        const isConnected = await ensureCloudReady();
+        if (isConnected && db && currentUser) {
+          await setDoc(
+            doc(db, 'artifacts', appId, 'public', 'data', 'portfolio_meta', 'section_thumbnails'),
+            { thumbnails: customThumbnails },
+            { merge: false }
+          );
+          setCloudIndicator('online', 'Permanent Cloud Live');
+          showToast('Cover thumbnail saved permanently to Cloud!', 'success');
+        } else {
+          setCloudIndicator('local', 'Local Storage Active');
+          showToast('Cover thumbnail saved permanently!', 'success');
+        }
+      } catch (err) {
+        console.error('Thumbnail save error:', err);
+        setCloudIndicator(cloudReady ? 'online' : 'local', cloudReady ? 'Permanent Cloud Live' : 'Local Storage Active');
+        showToast('Failed to sync thumbnail to cloud.', 'error');
+      }
+    }
+
+    window.handleSectionThumbUpload = async function (event) {
+      if (!isAdminLoggedIn) return;
+      const file = event.target.files?.[0];
+      event.target.value = '';
+      if (!file) return;
+
+      const projectKey = document.getElementById('admin-project').value;
+      if (!DEFAULT_THUMBNAILS[projectKey]) return;
+
+      try {
+        showToast('Optimizing cover thumbnail...', 'info');
+        const compressed = await compressImageFile(file, 1200, 0.85);
+        customThumbnails[projectKey] = compressed.dataUrl;
+        await persistSectionThumbnails();
+      } catch (err) {
+        console.error(err);
+        showToast('Could not process thumbnail image.', 'error');
+      }
+    };
+
+    window.saveSectionThumbUrl = async function () {
+      if (!isAdminLoggedIn) return;
+      const projectKey = document.getElementById('admin-project').value;
+      const input = document.getElementById('admin-thumb-url');
+      const url = input.value.trim();
+      if (!url) {
+        showToast('Please paste an image URL first.', 'error');
+        return;
+      }
+      customThumbnails[projectKey] = url;
+      input.value = '';
+      await persistSectionThumbnails();
+    };
+
+    window.resetSectionThumbnail = async function () {
+      if (!isAdminLoggedIn) return;
+      const projectKey = document.getElementById('admin-project').value;
+      delete customThumbnails[projectKey];
+      await persistSectionThumbnails();
+    };
+
+    window.onAdminCategoryChange = function () {
+      const category = document.getElementById('admin-category').value;
+      const fileBox = document.getElementById('admin-file-upload-box');
+      const urlLabel = document.getElementById('admin-url-label');
+      const urlInput = document.getElementById('admin-url');
+
+      const isVideoCat = category === 'videos' || category === 'reels';
+      if (isVideoCat) {
+        fileBox.classList.add('hidden');
+        resetStagedFile();
+        urlLabel.textContent = '4. Paste Video Link (Cloudinary MP4, YouTube, Shorts, Vimeo, Drive)';
+        urlInput.placeholder = 'https://res.cloudinary.com/...mp4 or https://youtube.com/...';
+      } else {
+        fileBox.classList.remove('hidden');
+        urlLabel.textContent = '4B. Or Paste Direct Image URL';
+        urlInput.placeholder = 'https://i.postimg.cc/... or any direct image link';
+      }
+
+      renderAdminGrid();
+    };
+
+    function compressImageFile(file, maxDim = 1400, quality = 0.82) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error('Could not read file'));
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onerror = () => reject(new Error('Invalid image file'));
+          img.onload = () => {
+            let w = img.naturalWidth || img.width;
+            let h = img.naturalHeight || img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w >= h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = '#09090b';
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(img, 0, 0, w, h);
+
+            let q = quality;
+            let dataUrl = canvas.toDataURL('image/jpeg', q);
+            while (dataUrl.length > 620000 && q > 0.35) {
+              q -= 0.1;
+              dataUrl = canvas.toDataURL('image/jpeg', q);
+            }
+
+            let scale = 1;
+            let finalW = w;
+            let finalH = h;
+            while (dataUrl.length > 620000 && scale > 0.4) {
+              scale -= 0.15;
+              finalW = Math.max(320, Math.round(w * scale));
+              finalH = Math.max(320, Math.round(h * scale));
+              canvas.width = finalW;
+              canvas.height = finalH;
+              const sctx = canvas.getContext('2d');
+              sctx.fillStyle = '#09090b';
+              sctx.fillRect(0, 0, finalW, finalH);
+              sctx.drawImage(img, 0, 0, finalW, finalH);
+              dataUrl = canvas.toDataURL('image/jpeg', 0.65);
+            }
+
+            resolve({
+              dataUrl,
+              kb: Math.round((dataUrl.length * 0.75) / 1024),
+              width: finalW,
+              height: finalH
+            });
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    window.handleAdminFileSelect = async function (event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+
+      try {
+        showToast('Optimizing image for permanent storage...', 'info');
+        const result = await compressImageFile(file);
+        stagedCompressedImage = result.dataUrl;
+
+        document.getElementById('staged-thumb').src = result.dataUrl;
+        document.getElementById('staged-name').textContent = file.name;
+        document.getElementById('staged-meta').textContent = `${result.width}x${result.height} • ${result.kb} KB — Ready`;
+        document.getElementById('staged-file-preview').classList.remove('hidden');
+      } catch (err) {
+        console.error(err);
+        showToast('Failed to process image file.', 'error');
+      }
+    };
+
+    window.resetStagedFile = function () {
+      stagedCompressedImage = '';
+      const input = document.getElementById('admin-file-input');
+      if (input) input.value = '';
+      document.getElementById('staged-file-preview')?.classList.add('hidden');
+    };
+
+    window.adminAddContent = async function () {
+      if (!isAdminLoggedIn) {
+        showToast('Please login first.', 'error');
+        return;
+      }
+
+      const projectKey = document.getElementById('admin-project').value;
+      const category = document.getElementById('admin-category').value;
+      const title = document.getElementById('admin-title').value.trim();
+      const pastedUrl = document.getElementById('admin-url').value.trim();
+      const finalSrc = stagedCompressedImage || pastedUrl;
+
+      if (!finalSrc) {
+        showToast(
+          (category === 'videos' || category === 'reels')
+            ? 'Please paste a Video link (Cloudinary MP4, YouTube, Vimeo, or Google Drive).'
+            : 'Please upload an image from your device OR paste an image link.',
+          'error'
+        );
+        return;
+      }
+
+      const payload = {
+        projectKey,
+        category,
+        title,
+        src: finalSrc,
+        createdAt: Date.now()
+      };
+
+      const btn = document.getElementById('admin-add-btn');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Saving...</span>';
+      setCloudIndicator('saving', 'Saving...');
+
+      try {
+        const isConnected = await ensureCloudReady();
+        if (isConnected && db && currentUser) {
+          await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'portfolio_items'), payload);
+          setCloudIndicator('online', 'Permanent Cloud Live');
+          showToast('Saved permanently to Cloud!', 'success');
+        } else {
+          cloudItems.unshift({ id: 'local-' + Date.now(), isCloud: true, ...payload });
+          await persistLocalBackup();
+          refreshAllDynamicUI();
+          setCloudIndicator('local', 'Local Storage Active');
+          showToast('Saved permanently in browser storage!', 'success');
+        }
+
+        document.getElementById('admin-title').value = '';
+        document.getElementById('admin-url').value = '';
+        resetStagedFile();
+      } catch (err) {
+        console.error('Upload error:', err);
+        setCloudIndicator(cloudReady ? 'online' : 'local', cloudReady ? 'Permanent Cloud Live' : 'Local Storage Active');
+        showToast('Upload failed: ' + (err?.message || 'Try a smaller image or check link.'), 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i><span>Publish Permanently</span>';
+      }
+    };
+
+    window.setAdminGridMode = function (mode) {
+      adminGridMode = mode === 'category' ? 'category' : 'all';
+      const allBtn = document.getElementById('admin-filter-all');
+      const catBtn = document.getElementById('admin-filter-cat');
+      if (allBtn && catBtn) {
+        if (adminGridMode === 'all') {
+          allBtn.className = 'px-2.5 py-1 rounded bg-white text-black font-semibold transition-colors';
+          catBtn.className = 'px-2.5 py-1 rounded text-zinc-400 hover:text-white transition-colors';
+        } else {
+          catBtn.className = 'px-2.5 py-1 rounded bg-white text-black font-semibold transition-colors';
+          allBtn.className = 'px-2.5 py-1 rounded text-zinc-400 hover:text-white transition-colors';
+        }
+      }
+      renderAdminGrid();
+    };
+
+    window.renderAdminGrid = function () {
+      const projectKey = document.getElementById('admin-project').value;
+      const category = document.getElementById('admin-category').value;
+      const grid = document.getElementById('admin-grid');
+      const countEl = document.getElementById('admin-grid-count');
+      const subEl = document.getElementById('admin-grid-subtitle');
+
+      const allSectionItems = getItemsForProject(projectKey);
+      const items = adminGridMode === 'all'
+        ? allSectionItems
+        : allSectionItems.filter((i) => i.category === category);
+      const catInfo = CATEGORY_LABELS[category] || { label: category };
+
+      if (countEl) countEl.textContent = `${items.length} ${items.length === 1 ? 'item' : 'items'}`;
+      if (subEl) {
+        subEl.textContent = adminGridMode === 'all'
+          ? `${PROJECT_META[projectKey]?.title || projectKey} → All Categories`
+          : `${PROJECT_META[projectKey]?.title || projectKey} → ${catInfo.label}`;
+      }
+
+      grid.innerHTML = '';
+
+      if (items.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full py-16 text-center text-zinc-500 text-sm border border-dashed border-zinc-800 rounded-md">
+            No items found here yet. Upload your first work from the left panel.
+          </div>
+        `;
+        return;
+      }
+
+      items.forEach((item) => {
+        const itemCatInfo = CATEGORY_LABELS[item.category] || { label: item.category, icon: 'fa-folder' };
+        const parsed = parseVideoSource(item.src);
+        const isVideo = parsed.kind !== 'image' || item.category === 'videos' || item.category === 'reels';
+        const effectiveKind = parsed.kind !== 'image' ? parsed.kind : (isVideo ? 'mp4' : 'image');
+
+        const card = document.createElement('div');
+        card.className = 'bg-zinc-950 rounded-md overflow-hidden border border-zinc-800 flex flex-col group';
+
+        const mediaWrap = document.createElement('div');
+        mediaWrap.className = 'relative aspect-square bg-zinc-900 overflow-hidden cursor-pointer';
+        mediaWrap.addEventListener('click', () => openModal(item.src, effectiveKind, item.title));
+
+        let mediaHtml = '';
+        if (parsed.kind === 'mp4' || (isVideo && parsed.kind === 'image')) {
+          mediaHtml = `
+            <video src="${escapeHtml(item.src)}" class="w-full h-full object-cover" muted playsinline></video>
+            <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+              <div class="w-9 h-9 rounded-full bg-black/60 border border-white/20 flex items-center justify-center">
+                <i class="fa-solid fa-play text-white text-xs ml-0.5"></i>
+              </div>
+            </div>
+          `;
+        } else if (parsed.kind === 'embed') {
+          mediaHtml = parsed.thumb
+            ? `<img src="${escapeHtml(parsed.thumb)}" class="w-full h-full object-cover" />`
+            : `<div class="w-full h-full flex items-center justify-center text-zinc-600"><i class="fa-solid fa-film text-2xl"></i></div>`;
+        } else {
+          mediaHtml = `<img src="${escapeHtml(item.src)}" class="w-full h-full object-cover" />`;
+        }
+
+        mediaWrap.innerHTML = `
+          ${mediaHtml}
+          <span class="absolute top-2 left-2 bg-black/80 text-zinc-200 text-[10px] px-2 py-0.5 rounded uppercase tracking-wider border border-zinc-700">
+            ${escapeHtml(itemCatInfo.label)}
+          </span>
+        `;
+
+        const footer = document.createElement('div');
+        footer.className = 'p-2.5 flex items-center justify-between gap-2 border-t border-zinc-800/80 bg-zinc-950';
+
+        const titleEl = document.createElement('p');
+        titleEl.className = 'text-[11px] text-zinc-300 truncate flex-1';
+        titleEl.textContent = item.title || itemCatInfo.label;
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'px-2.5 py-1.5 bg-red-600/90 hover:bg-red-500 text-white text-[11px] font-medium rounded flex items-center gap-1.5 shrink-0 transition-colors';
+        delBtn.innerHTML = '<i class="fa-solid fa-trash text-[10px]"></i><span>Delete</span>';
+        delBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          adminDeleteItem(item);
+        });
+
+        footer.appendChild(titleEl);
+        footer.appendChild(delBtn);
+        card.appendChild(mediaWrap);
+        card.appendChild(footer);
+        grid.appendChild(card);
+      });
+    };
+
+    window.adminDeleteItem = async function (item) {
+      if (!isAdminLoggedIn || !item) return;
+      const label = item.title || (CATEGORY_LABELS[item.category]?.label || 'this work');
+      const ok = await showConfirmModal('Delete Work Permanently?', `Remove "${label}" permanently from your portfolio?`);
+      if (!ok) return;
+
+      setCloudIndicator('saving', 'Deleting...');
+
+      try {
+        const isConnected = await ensureCloudReady();
+        if (item.isCloud) {
+          cloudItems = cloudItems.filter((i) => i.id !== item.id);
+          await persistLocalBackup();
+          refreshAllDynamicUI();
+
+          if (isConnected && db && currentUser && !String(item.id).startsWith('local-')) {
+            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'portfolio_items', item.id));
+          }
+        } else {
+          hiddenDefaultKeys.add(item.id);
+          await persistLocalBackup();
+          refreshAllDynamicUI();
+
+          if (isConnected && db && currentUser) {
+            await setDoc(
+              doc(db, 'artifacts', appId, 'public', 'data', 'portfolio_meta', 'deleted_defaults'),
+              { keys: Array.from(hiddenDefaultKeys) },
+              { merge: true }
+            );
+          }
+        }
+
+        setCloudIndicator(cloudReady ? 'online' : 'local', cloudReady ? 'Permanent Cloud Live' : 'Local Storage Active');
+        showToast('Work deleted permanently!', 'success');
+      } catch (err) {
+        console.error('Delete error:', err);
+        setCloudIndicator(cloudReady ? 'online' : 'local', cloudReady ? 'Permanent Cloud Live' : 'Local Storage Active');
+        showToast('Failed to delete work. Please try again.', 'error');
+      }
+    };
+
+    // =========================================================================
+    // 8. LIGHTBOX, CV MODAL, CONFIRM MODAL, TOAST & CONTACT FORM
+    // =========================================================================
+    const imageModal = document.getElementById('image-modal');
+    const modalImage = document.getElementById('modal-image');
+    const modalVideo = document.getElementById('modal-video');
+    const modalEmbedWrap = document.getElementById('modal-embed-wrap');
+    const modalIframe = document.getElementById('modal-iframe');
+    const modalCaption = document.getElementById('modal-caption');
+
+    window.openModal = function (src, type = 'image', caption = '') {
+      const parsed = parseVideoSource(src);
+      const kind = type === 'embed' || parsed.kind === 'embed'
+        ? 'embed'
+        : (type === 'video' || type === 'mp4' || parsed.kind === 'mp4')
+          ? 'mp4'
+          : 'image';
+
+      modalImage.classList.add('hidden');
+      modalVideo.classList.add('hidden');
+      modalEmbedWrap.classList.add('hidden');
+      modalIframe.src = '';
+      modalVideo.pause();
+      modalVideo.src = '';
+
+      if (kind === 'mp4') {
+        modalVideo.src = src;
+        modalVideo.classList.remove('hidden', 'scale-95');
+        modalVideo.classList.add('scale-100');
+        modalVideo.play().catch(() => {});
+      } else if (kind === 'embed') {
+        modalIframe.src = parsed.url;
+        modalEmbedWrap.classList.remove('hidden');
+      } else {
+        modalImage.src = src;
+        modalImage.classList.remove('hidden', 'scale-95');
+        modalImage.classList.add('scale-100');
+      }
+
+      if (caption) {
+        modalCaption.textContent = caption;
+        modalCaption.classList.remove('hidden');
+      } else {
+        modalCaption.classList.add('hidden');
+      }
+
+      imageModal.classList.remove('hidden');
+      requestAnimationFrame(() => imageModal.classList.remove('opacity-0'));
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeModal = function () {
+      imageModal.classList.add('opacity-0');
+      setTimeout(() => {
+        imageModal.classList.add('hidden');
+        modalVideo.pause();
+        modalVideo.src = '';
+        modalIframe.src = '';
+        document.body.style.overflow = 'auto';
+      }, 250);
+    };
+
+    imageModal.addEventListener('click', (e) => {
+      if (e.target === imageModal) closeModal();
+    });
+
+    window.openCvModal = function () {
+      document.getElementById('cv-modal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    };
+
+    window.closeCvModal = function () {
+      document.getElementById('cv-modal').classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    };
+
+    document.getElementById('cv-modal').addEventListener('click', (e) => {
+      if (e.target.id === 'cv-modal') closeCvModal();
+    });
+
+    function showConfirmModal(title, message) {
+      return new Promise((resolve) => {
+        pendingConfirmResolve = resolve;
+        document.getElementById('confirm-title').textContent = title;
+        document.getElementById('confirm-message').textContent = message;
+        document.getElementById('confirm-modal').classList.remove('hidden');
+      });
+    }
+
+    window.resolveConfirm = function (answer) {
+      document.getElementById('confirm-modal').classList.add('hidden');
+      if (pendingConfirmResolve) {
+        pendingConfirmResolve(answer);
+        pendingConfirmResolve = null;
+      }
+    };
+
+    let toastTimer = null;
+    function showToast(message, type = 'success') {
+      const box = document.getElementById('toast-box');
+      const icon = document.getElementById('toast-icon');
+      const text = document.getElementById('toast-text');
+
+      text.textContent = message;
+      box.className = 'fixed bottom-6 left-1/2 -translate-x-1/2 z-[130] px-5 py-3 rounded-md border shadow-2xl text-sm font-medium flex items-center gap-3 transition-all ';
+
+      if (type === 'error') {
+        box.className += 'bg-red-950/95 border-red-700 text-red-100';
+        icon.className = 'fa-solid fa-circle-exclamation text-red-400';
+      } else if (type === 'info') {
+        box.className += 'bg-zinc-900/95 border-zinc-700 text-zinc-100';
+        icon.className = 'fa-solid fa-circle-info text-sky-400';
+      } else {
+        box.className += 'bg-zinc-900/95 border-emerald-700/70 text-emerald-100';
+        icon.className = 'fa-solid fa-circle-check text-emerald-400';
+      }
+
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        box.classList.add('hidden');
+      }, 3600);
+    }
+
+    window.submitForm = async function (event) {
+      event.preventDefault();
+      const form = event.target;
+      const btn = document.getElementById('submit-btn');
+      const msgBox = document.getElementById('form-message');
+
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin mr-2"></i> Sending...';
+      btn.disabled = true;
+      msgBox.classList.add('hidden');
+
+      try {
+        const object = Object.fromEntries(new FormData(form));
+        const response = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(object)
+        });
+        const data = await response.json();
+        if (response.status === 200) {
+          msgBox.className = 'mt-4 text-sm text-center font-medium text-green-600';
+          msgBox.textContent = 'Message sent successfully! I will get back to you soon.';
+          form.reset();
+        } else {
+          throw new Error(data.message || 'Submission failed');
+        }
+      } catch (err) {
+        console.error(err);
+        msgBox.className = 'mt-4 text-sm text-center font-medium text-red-500';
+        msgBox.textContent = 'Something went wrong. Please email or WhatsApp directly.';
+      } finally {
+        btn.textContent = 'Send Message';
+        btn.disabled = false;
+      }
+    };
+
+    // Keyboard Escape handler
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (!imageModal.classList.contains('hidden')) closeModal();
+        if (!document.getElementById('cv-modal').classList.contains('hidden')) closeCvModal();
+      }
+    });
+
+    // Boot Application
+    if (document.readyState === 'loading') {
+      window.addEventListener('DOMContentLoaded', () => {
+        cloudInitPromise = initCloudBackend();
+      });
+    } else {
+      cloudInitPromise = initCloudBackend();
+    }
+  </script>
+</body>
+</html>
